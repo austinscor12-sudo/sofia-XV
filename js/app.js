@@ -10,8 +10,54 @@ const DEFAULT_SVGS = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Volcar datos de config.js
-  document.title = `${CONFIG_EVENTO.tituloPrincipal} — ${CONFIG_EVENTO.nombreQuinceanera}`;
+  const media = CONFIG_EVENTO.media || {};
+
+  // 1. Sobre de apertura + Música (registrado primero para respuesta inmediata)
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-toggle");
+  if (audio && media.musicaFondo) audio.src = media.musicaFondo;
+
+  const envelopeTrigger = document.getElementById("envelope-trigger");
+  const envelopeOverlay = document.getElementById("envelope-overlay");
+  let directorIniciado = false;
+
+  function abrirInvitacion() {
+    if (!envelopeTrigger || envelopeTrigger.classList.contains("opening")) return;
+    envelopeTrigger.classList.add("opening");
+
+    if (audio && media.musicaFondo && musicBtn) {
+      audio.play()
+        .then(() => musicBtn.classList.add("visible", "playing"))
+        .catch(() => musicBtn.classList.add("visible"));
+    }
+
+    setTimeout(() => {
+      envelopeOverlay?.classList.add("opened");
+      if (!directorIniciado) {
+        directorIniciado = true;
+        iniciarDirectorCinematografico();
+      }
+    }, 750);
+  }
+
+  envelopeTrigger?.addEventListener("click", abrirInvitacion);
+  envelopeTrigger?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") abrirInvitacion();
+  });
+
+  musicBtn?.addEventListener("click", () => {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      musicBtn.classList.add("playing");
+    } else {
+      audio.pause();
+      musicBtn.classList.remove("playing");
+    }
+  });
+
+  // 2. Volcar datos de config.js
+  document.title = `${CONFIG_EVENTO.tituloPrincipal || "Mis 15 Años"} — ${CONFIG_EVENTO.nombreQuinceanera || "Sofía"}`;
 
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.dataset.bind;
@@ -20,12 +66,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("maps-link").href = CONFIG_EVENTO.googleMapsUrl;
+  const mapsLink = document.getElementById("maps-link");
+  if (mapsLink && CONFIG_EVENTO.googleMapsUrl) {
+    mapsLink.href = CONFIG_EVENTO.googleMapsUrl;
+  }
 
-  // 2. Cargar imágenes personalizadas o SVGs de respaldo
+  // 3. Cargar imágenes personalizadas o SVGs de respaldo
   document.querySelectorAll("[data-media-slot]").forEach((slot) => {
     const key = slot.dataset.mediaSlot;
-    const customSrc = CONFIG_EVENTO.media[key];
+    const customSrc = media[key];
     if (customSrc) {
       const img = document.createElement("img");
       img.src = customSrc;
@@ -39,69 +88,51 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".butterfly").forEach((el) => (el.innerHTML = DEFAULT_SVGS.butterfly));
   document.querySelectorAll(".floral-art").forEach((el) => (el.innerHTML = DEFAULT_SVGS.floral));
 
-  document.querySelector(".gold-pin-icon").innerHTML = `<svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><circle cx="12" cy="9.5" r="2.6" fill="#FAF7F2"/></svg>`;
-  document.querySelector(".gold-envelope-icon").innerHTML = `<svg width="52" height="40" viewBox="0 0 24 24" fill="none" stroke="#C69320" stroke-width="1.6" style="margin:6px auto;"><rect x="2" y="6" width="20" height="13" rx="2" fill="#FFFDF9"/><path d="M2 8l10 6 10-6"/><path d="M12 13c-1.4-1.3-2.8-2.1-2.8-3.3a1.6 1.6 0 0 1 2.8-1 1.6 1.6 0 0 1 2.8 1c0 1.2-1.4 2-2.8 3.3z" fill="#C69320" stroke="none"/></svg>`;
-  document.querySelector(".icon-dresscode").innerHTML = `<svg width="56" height="48" viewBox="0 0 64 64"><path d="M14 14 L24 14 L27 26 L23 50 L15 50 L11 26 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><path d="M38 14 L48 14 L46 28 L56 50 L32 50 L40 28 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/></svg>`;
-  document.querySelector(".icon-burgundy-gown").innerHTML = `<svg width="46" height="48" viewBox="0 0 64 64"><path d="M26 12 L38 12 L36 26 L52 54 L12 54 L28 26 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/></svg>`;
+  const pinIcon = document.querySelector(".gold-pin-icon");
+  if (pinIcon) pinIcon.innerHTML = `<svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><circle cx="12" cy="9.5" r="2.6" fill="#FAF7F2"/></svg>`;
 
-  if (CONFIG_EVENTO.media.imgFondoSobre) {
-    document.getElementById("envelope-backdrop").style.backgroundImage = `url('${CONFIG_EVENTO.media.imgFondoSobre}')`;
+  const envIcon = document.querySelector(".gold-envelope-icon");
+  if (envIcon) envIcon.innerHTML = `<svg width="52" height="40" viewBox="0 0 24 24" fill="none" stroke="#C69320" stroke-width="1.6" style="margin:6px auto;"><rect x="2" y="6" width="20" height="13" rx="2" fill="#FFFDF9"/><path d="M2 8l10 6 10-6"/><path d="M12 13c-1.4-1.3-2.8-2.1-2.8-3.3a1.6 1.6 0 0 1 2.8-1 1.6 1.6 0 0 1 2.8 1c0 1.2-1.4 2-2.8 3.3z" fill="#C69320" stroke="none"/></svg>`;
+
+  const dressIcon = document.querySelector(".icon-dresscode");
+  if (dressIcon) dressIcon.innerHTML = `<svg width="56" height="48" viewBox="0 0 64 64"><path d="M14 14 L24 14 L27 26 L23 50 L15 50 L11 26 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><path d="M38 14 L48 14 L46 28 L56 50 L32 50 L40 28 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/></svg>`;
+
+  const gownIcon = document.querySelector(".icon-burgundy-gown");
+  if (gownIcon) gownIcon.innerHTML = `<svg width="46" height="48" viewBox="0 0 64 64"><path d="M26 12 L38 12 L36 26 L52 54 L12 54 L28 26 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/></svg>`;
+
+  const envBackdrop = document.getElementById("envelope-backdrop");
+  if (envBackdrop && media.imgFondoSobre) {
+    envBackdrop.style.backgroundImage = `url('${media.imgFondoSobre}')`;
   }
 
-  // Asegurar que la sección de video opcional esté eliminada del flujo si no hay video
   const vidSection = document.getElementById("optional-video-section");
-  if (CONFIG_EVENTO.media.videoDestacado) {
-    document.getElementById("custom-event-video").src = CONFIG_EVENTO.media.videoDestacado;
+  if (media.videoDestacado && vidSection) {
+    const vidEl = document.getElementById("custom-event-video");
+    if (vidEl) vidEl.src = media.videoDestacado;
     vidSection.hidden = false;
   } else if (vidSection) {
     vidSection.remove();
   }
 
-  // 3. Partículas de polvo dorado
+  // 4. Partículas de polvo dorado
   iniciarParticulasDoradas();
 
-  // 4. Sobre de apertura + Música
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-toggle");
-  if (CONFIG_EVENTO.media.musicaFondo) audio.src = CONFIG_EVENTO.media.musicaFondo;
+  // 5. Director Cinematográfico (Auto-Play estilo video + control manual fluido)
+  let activeIndex = 0;
+  const slides = document.querySelectorAll(".medallion-slide");
+  const dots = document.querySelectorAll(".dot");
 
-  const envelopeTrigger = document.getElementById("envelope-trigger");
-  const envelopeOverlay = document.getElementById("envelope-overlay");
-  let directorIniciado = false;
-
-  function abrirInvitacion() {
-    if (envelopeTrigger.classList.contains("opening")) return;
-    envelopeTrigger.classList.add("opening");
-
-    if (CONFIG_EVENTO.media.musicaFondo) {
-      audio.play().then(() => musicBtn.classList.add("visible", "playing")).catch(() => musicBtn.classList.add("visible"));
-    }
-
-    setTimeout(() => {
-      envelopeOverlay.classList.add("opened");
-      if (!directorIniciado) {
-        directorIniciado = true;
-        iniciarDirectorCinematografico();
-      }
-    }, 750);
+  function goToSlide(i) {
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    dots.forEach((d, idx) => d.classList.toggle("active", idx === i));
+    activeIndex = i;
   }
 
-  envelopeTrigger.addEventListener("click", abrirInvitacion);
-  envelopeTrigger.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") abrirInvitacion();
+  dots.forEach((d) => d.addEventListener("click", () => goToSlide(Number(d.dataset.index))));
+  document.getElementById("medallion-swipe-area")?.addEventListener("click", () => {
+    if (slides.length) goToSlide((activeIndex + 1) % slides.length);
   });
 
-  musicBtn.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.play();
-      musicBtn.classList.add("playing");
-    } else {
-      audio.pause();
-      musicBtn.classList.remove("playing");
-    }
-  });
-
-  // 5. Director Cinematográfico (Auto-Play estilo video + control manual fluido)
   function iniciarDirectorCinematografico() {
     const viewport = document.getElementById("cinema-viewport");
     const progressBar = document.getElementById("cinema-progress-bar");
@@ -120,29 +151,31 @@ document.addEventListener("DOMContentLoaded", () => {
     let sceneElapsed = 0;
     let lastTick = performance.now();
 
-    // Crear segmentos de la barra superior estilo Stories
-    scenes.forEach((scene, idx) => {
-      const seg = document.createElement("div");
-      seg.className = "prog-seg";
-      seg.innerHTML = `<div class="prog-fill"></div>`;
-      seg.addEventListener("click", () => irAEscena(idx));
-      progressBar.appendChild(seg);
-    });
+    if (progressBar) {
+      progressBar.innerHTML = "";
+      scenes.forEach((_, idx) => {
+        const seg = document.createElement("div");
+        seg.className = "prog-seg";
+        seg.innerHTML = `<div class="prog-fill"></div>`;
+        seg.addEventListener("click", () => irAEscena(idx));
+        progressBar.appendChild(seg);
+      });
+    }
 
-    const segments = Array.from(progressBar.querySelectorAll(".prog-seg"));
-    const fills = Array.from(progressBar.querySelectorAll(".prog-fill"));
+    const segments = progressBar ? Array.from(progressBar.querySelectorAll(".prog-seg")) : [];
+    const fills = progressBar ? Array.from(progressBar.querySelectorAll(".prog-fill")) : [];
 
     function setPlaying(state) {
       isPlaying = state;
-      playIcon.textContent = isPlaying ? "❚❚" : "▶";
+      if (playIcon) playIcon.textContent = isPlaying ? "❚❚" : "▶";
       lastTick = performance.now();
     }
 
-    playToggle.addEventListener("click", () => setPlaying(!isPlaying));
+    playToggle?.addEventListener("click", () => setPlaying(!isPlaying));
 
     function irAEscena(idx) {
       const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
-      scenes[clamped].scrollIntoView({ behavior: "smooth" });
+      scenes[clamped]?.scrollIntoView({ behavior: "smooth" });
     }
 
     document.getElementById("next-scene-btn")?.addEventListener("click", () => irAEscena(1));
@@ -151,9 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
       setPlaying(true);
     });
 
-    // Navegación con teclado en PC
     window.addEventListener("keydown", (e) => {
-      if (document.getElementById("rsvp-modal").classList.contains("open")) return;
+      if (document.getElementById("rsvp-modal")?.classList.contains("open")) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
         irAEscena(currentIdx + 1);
@@ -166,35 +198,34 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Pausar automáticamente cuando el usuario interactúa con botones o abre el alias
     document.getElementById("toggle-alias-btn")?.addEventListener("click", () => setPlaying(false));
     document.getElementById("maps-link")?.addEventListener("click", () => setPlaying(false));
 
     function actualizarEscenario(stageMode) {
       if (stageMode === "hero") {
-        topMask.classList.remove("visible");
-        bottomGirl.classList.remove("visible");
-        roseTR.classList.remove("visible");
-        roseBL.classList.remove("visible");
-        wcBottom.classList.remove("visible");
+        topMask?.classList.remove("visible");
+        bottomGirl?.classList.remove("visible");
+        roseTR?.classList.remove("visible");
+        roseBL?.classList.remove("visible");
+        wcBottom?.classList.remove("visible");
       } else if (stageMode === "story") {
-        topMask.classList.add("visible");
-        bottomGirl.classList.add("visible");
-        roseTR.classList.remove("visible");
-        roseBL.classList.add("visible");
-        wcBottom.classList.remove("visible");
+        topMask?.classList.add("visible");
+        bottomGirl?.classList.add("visible");
+        roseTR?.classList.remove("visible");
+        roseBL?.classList.add("visible");
+        wcBottom?.classList.remove("visible");
       } else if (stageMode === "medallion") {
-        topMask.classList.remove("visible");
-        bottomGirl.classList.add("visible");
-        roseTR.classList.remove("visible");
-        roseBL.classList.add("visible");
-        wcBottom.classList.remove("visible");
+        topMask?.classList.remove("visible");
+        bottomGirl?.classList.add("visible");
+        roseTR?.classList.remove("visible");
+        roseBL?.classList.add("visible");
+        wcBottom?.classList.remove("visible");
       } else if (stageMode === "finale") {
-        topMask.classList.remove("visible");
-        bottomGirl.classList.remove("visible");
-        roseTR.classList.add("visible");
-        roseBL.classList.add("visible");
-        wcBottom.classList.add("visible");
+        topMask?.classList.remove("visible");
+        bottomGirl?.classList.remove("visible");
+        roseTR?.classList.add("visible");
+        roseBL?.classList.add("visible");
+        wcBottom?.classList.add("visible");
       }
     }
 
@@ -208,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
       scenes.forEach((s, i) => s.classList.toggle("is-active", i === idx));
       segments.forEach((seg, i) => {
         seg.classList.toggle("done", i < idx);
-        if (i >= idx) fills[i].style.width = "0%";
+        if (i >= idx && fills[i]) fills[i].style.width = "0%";
       });
 
       actualizarEscenario(scene.dataset.stage);
@@ -226,21 +257,19 @@ document.addEventListener("DOMContentLoaded", () => {
     scenes.forEach((s) => observer.observe(s));
     if (scenes[0]) activarEscena(scenes[0]);
 
-    // Motor de avance cinematográfico (60 fps)
     function cinemaTick(now) {
       const dt = now - lastTick;
       lastTick = now;
 
-      const modalOpen = document.getElementById("rsvp-modal").classList.contains("open");
+      const modalOpen = document.getElementById("rsvp-modal")?.classList.contains("open");
       if (isPlaying && !modalOpen && !document.hidden && scenes[currentIdx]) {
         const duration = Number(scenes[currentIdx].dataset.duration) || 6500;
         sceneElapsed += dt;
         const pct = Math.min(100, (sceneElapsed / duration) * 100);
         if (fills[currentIdx]) fills[currentIdx].style.width = `${pct}%`;
 
-        // Sincronizar las 4 tarjetas del medallón con el progreso de la escena 8
-        if (scenes[currentIdx].dataset.stage === "medallion") {
-          const slideTarget = Math.min(3, Math.floor((pct / 100) * 4));
+        if (scenes[currentIdx].dataset.stage === "medallion" && slides.length) {
+          const slideTarget = Math.min(slides.length - 1, Math.floor((pct / 100) * slides.length));
           if (slideTarget !== activeIndex) goToSlide(slideTarget);
         }
 
@@ -248,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (currentIdx < scenes.length - 1) {
             irAEscena(currentIdx + 1);
           } else {
-            setPlaying(false); // Al llegar a "¡Te esperamos!" queda en pausa elegante
+            setPlaying(false);
           }
         }
       }
@@ -294,39 +323,29 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. Cuenta regresiva
   const targetMs = new Date(CONFIG_EVENTO.fechaISO).getTime();
   function updateCountdown() {
+    if (Number.isNaN(targetMs)) return;
     const diff = Math.max(0, targetMs - Date.now());
-    document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-    document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-    document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-    document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    const dEl = document.getElementById("cd-days");
+    const hEl = document.getElementById("cd-hours");
+    const mEl = document.getElementById("cd-mins");
+    const sEl = document.getElementById("cd-secs");
+    if (dEl) dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    if (hEl) hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    if (mEl) mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    if (sEl) sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 7. Alias y Carrusel Medallón
-  document.getElementById("toggle-alias-btn").addEventListener("click", () => {
-    document.getElementById("alias-drawer").classList.toggle("open");
+  // 7. Alias bancario
+  document.getElementById("toggle-alias-btn")?.addEventListener("click", () => {
+    document.getElementById("alias-drawer")?.classList.toggle("open");
   });
 
-  document.getElementById("copy-alias-btn").addEventListener("click", (e) => {
-    navigator.clipboard.writeText(CONFIG_EVENTO.aliasBancario);
+  document.getElementById("copy-alias-btn")?.addEventListener("click", (e) => {
+    navigator.clipboard.writeText(CONFIG_EVENTO.aliasBancario || "");
     e.target.textContent = "¡Copiado!";
     setTimeout(() => (e.target.textContent = "Copiar Alias"), 2000);
-  });
-
-  const slides = document.querySelectorAll(".medallion-slide");
-  const dots = document.querySelectorAll(".dot");
-  let activeIndex = 0;
-
-  function goToSlide(i) {
-    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
-    dots.forEach((d, idx) => d.classList.toggle("active", idx === i));
-    activeIndex = i;
-  }
-
-  dots.forEach((d) => d.addEventListener("click", () => goToSlide(Number(d.dataset.index))));
-  document.getElementById("medallion-swipe-area").addEventListener("click", () => {
-    goToSlide((activeIndex + 1) % slides.length);
   });
 
   // 8. Modal RSVP Detallado Firebase
@@ -338,54 +357,59 @@ document.addEventListener("DOMContentLoaded", () => {
   const songField = document.getElementById("song-field");
 
   function actualizarCamposRSVP() {
+    if (!statusSelect || !guestsInput) return;
     const asiste = statusSelect.value === "confirmado";
-    extraAttendance.hidden = !asiste;
-    songField.hidden = !asiste;
-    companionsField.hidden = !asiste || Number(guestsInput.value) <= 1;
+    if (extraAttendance) extraAttendance.hidden = !asiste;
+    if (songField) songField.hidden = !asiste;
+    if (companionsField) companionsField.hidden = !asiste || Number(guestsInput.value) <= 1;
   }
 
-  statusSelect.addEventListener("change", actualizarCamposRSVP);
-  guestsInput.addEventListener("input", actualizarCamposRSVP);
+  statusSelect?.addEventListener("change", actualizarCamposRSVP);
+  guestsInput?.addEventListener("input", actualizarCamposRSVP);
 
-  document.getElementById("open-rsvp-btn").addEventListener("click", () => {
+  document.getElementById("open-rsvp-btn")?.addEventListener("click", () => {
     actualizarCamposRSVP();
-    modal.classList.add("open");
+    modal?.classList.add("open");
   });
-  document.getElementById("close-rsvp-btn").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("close-rsvp-btn")?.addEventListener("click", () => modal?.classList.remove("open"));
 
-  document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+  document.getElementById("rsvp-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById("rsvp-submit-btn");
     const feedback = document.getElementById("rsvp-feedback");
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Guardando...";
-    feedback.textContent = "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Guardando...";
+    }
+    if (feedback) feedback.textContent = "";
 
     const payload = {
-      nombre: document.getElementById("rsvp-name").value.trim(),
-      telefono: document.getElementById("rsvp-phone").value.trim(),
-      estado: statusSelect.value,
-      cantidad: Number(guestsInput.value) || 1,
-      acompanantes: document.getElementById("rsvp-companions").value.trim(),
-      menuEspecial: document.getElementById("rsvp-diet").value.trim() || "Ninguna",
-      cancionSugerida: document.getElementById("rsvp-song").value.trim(),
-      mensajeSofia: document.getElementById("rsvp-message").value.trim()
+      nombre: document.getElementById("rsvp-name")?.value.trim() || "",
+      telefono: document.getElementById("rsvp-phone")?.value.trim() || "",
+      estado: statusSelect ? statusSelect.value : "confirmado",
+      cantidad: guestsInput ? Number(guestsInput.value) || 1 : 1,
+      acompanantes: document.getElementById("rsvp-companions")?.value.trim() || "",
+      menuEspecial: document.getElementById("rsvp-diet")?.value.trim() || "Ninguna",
+      cancionSugerida: document.getElementById("rsvp-song")?.value.trim() || "",
+      mensajeSofia: document.getElementById("rsvp-message")?.value.trim() || ""
     };
 
     try {
       await registrarConfirmacion(CONFIG_EVENTO.eventoId, payload);
-      feedback.textContent = "¡Confirmación registrada con éxito!";
+      if (feedback) feedback.textContent = "¡Confirmación registrada con éxito!";
       setTimeout(() => {
-        modal.classList.remove("open");
+        modal?.classList.remove("open");
         e.target.reset();
         actualizarCamposRSVP();
-        feedback.textContent = "";
+        if (feedback) feedback.textContent = "";
       }, 1400);
     } catch (err) {
-      feedback.textContent = err.message || "Error al guardar. Probá de nuevo.";
+      if (feedback) feedback.textContent = err.message || "Error al guardar. Probá de nuevo.";
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Guardar Confirmación";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Guardar Confirmación";
+      }
     }
   });
 });
