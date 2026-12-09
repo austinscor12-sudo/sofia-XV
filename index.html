@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mis 15 Años — Sofía</title>
 
+  <!-- Vista previa enriquecida al compartir por WhatsApp / Redes -->
+  <meta name="description" content="Te espero para compartir una noche mágica e inolvidable. Tocá el sobre para abrir tu invitación." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mis 15 Años — Sofía" />
+  <meta property="og:description" content="Estás invitado/a a celebrar mis 15 años. Confirmá tu asistencia y conocé todos los detalles." />
+  <meta property="og:image" content="./assets/portada-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +22,7 @@
 
   <audio id="bg-music" loop preload="none"></audio>
 
-  <!-- PANTALLA 0: SOBRE DE TERCIOPELO BORGOÑA (00:00) -->
+  <!-- PANTALLA 0: SOBRE DE TERCIOPELO BORGOÑA -->
   <div id="envelope-overlay">
     <div class="envelope-backdrop" id="envelope-backdrop"></div>
     <div class="envelope-wrapper" id="envelope-trigger" role="button" tabindex="0" aria-label="Abrir invitación">
@@ -39,13 +47,11 @@
     <p class="tap-hint">Tocá el sobre para comenzar</p>
   </div>
 
-  <!-- MARCO PRINCIPAL DE LA TARJETA (Fluido en Móvil y PC) -->
+  <!-- MARCO PRINCIPAL DE LA TARJETA -->
   <div class="invitation-frame">
 
-    <!-- Barra superior de progreso cinematográfico (estilo Story/Video) -->
     <div class="cinema-progress-bar" id="cinema-progress-bar" aria-hidden="true"></div>
 
-    <!-- Controles flotantes (Play/Pausa cine + Música) -->
     <div class="floating-controls">
       <button id="cinema-play-toggle" class="ctrl-btn" aria-label="Pausar o reanudar" title="Pausar / Reanudar">
         <span id="play-icon">❚❚</span>
@@ -59,16 +65,14 @@
       </button>
     </div>
 
-    <!-- Partículas de polvo dorado flotando -->
     <canvas id="gold-particles" aria-hidden="true"></canvas>
 
-    <!-- ESCENARIO PERSISTENTE DENTRO DE LA TARJETA (Igual al video) -->
+    <!-- ESCENARIO PERSISTENTE -->
     <div class="persistent-stage" aria-hidden="true">
       <div class="watercolor-top-right"></div>
       <div class="top-right-starburst">✦</div>
       <div class="watercolor-bottom-center" id="wc-bottom"></div>
 
-      <!-- 4 Esquinas florales con destellos blancos parpadeantes -->
       <div class="corner-bouquet top-left" id="rose-tl">
         <div class="floral-art"></div>
         <span class="sparkle-star s1">✦</span>
@@ -92,12 +96,10 @@
         <span class="sparkle-star s2">✦</span>
       </div>
 
-      <!-- Antifaz superior fijo -->
       <div class="stage-top-mask" id="stage-top-mask">
         <div class="mask-render" data-media-slot="imgMascara"></div>
       </div>
 
-      <!-- Quinceañera inferior fija -->
       <div class="stage-bottom-girl" id="stage-bottom-girl">
         <div class="girl-render" data-media-slot="imgQuinceanera"></div>
       </div>
@@ -106,7 +108,7 @@
     <!-- CONTENEDOR DE ESCENAS CINEMATOGRÁFICAS -->
     <main class="cinema-viewport" id="cinema-viewport">
 
-      <!-- ESCENA 1: PORTADA CON DOBLE MARCO RECTANGULAR (00:05) -->
+      <!-- ESCENA 1: PORTADA -->
       <section class="cinema-scene" data-stage="hero" data-duration="5500">
         <div class="scene-inner">
           <div class="double-rect-frame">
@@ -130,7 +132,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 2: FRASE INICIAL (00:08 - 00:22) -->
+      <!-- ESCENA 2: FRASE INICIAL -->
       <section class="cinema-scene" data-stage="story" data-duration="9500">
         <div class="scene-inner center-stage-pad">
           <div class="story-stack">
@@ -141,7 +143,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 3: PADRES Y PLACA CON ESQUINAS CALADAS (00:25 - 00:34) -->
+      <!-- ESCENA 3: PADRES Y PLACA -->
       <section class="cinema-scene" data-stage="story" data-duration="8000">
         <div class="scene-inner center-stage-pad">
           <div class="parents-names gold-outline-script reveal-up">
@@ -164,14 +166,14 @@
         </div>
       </section>
 
-      <!-- ESCENA 4: MENSAJE DE LA QUINCEAÑERA (00:40 - 00:48) -->
+      <!-- ESCENA 4: MENSAJE DE LA QUINCEAÑERA -->
       <section class="cinema-scene" data-stage="story" data-duration="9000">
         <div class="scene-inner center-stage-pad">
           <p class="editorial-italic typewriter-line" data-bind="mensajePersonal"></p>
         </div>
       </section>
 
-      <!-- VIDEO OPCIONAL DEL BOOK (Solo se activa si cargás videoDestacado en config.js) -->
+      <!-- VIDEO OPCIONAL DEL BOOK -->
       <section class="cinema-scene" id="optional-video-section" data-stage="story" data-duration="10000" hidden>
         <div class="scene-inner center-stage-pad">
           <div class="double-rect-frame compact">
@@ -180,7 +182,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 5: FECHA EN ARCO Y CUENTA REGRESIVA (00:54) -->
+      <!-- ESCENA 5: FECHA Y CUENTA REGRESIVA -->
       <section class="cinema-scene" data-stage="story" data-duration="6500">
         <div class="scene-inner center-stage-pad">
           <h2 class="script-burgundy-title reveal-up" data-bind="tituloPrincipal">Mis 15 Años</h2>
@@ -210,7 +212,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 6: RECEPCIÓN Y MAPA (00:57 - 01:00) -->
+      <!-- ESCENA 6: RECEPCIÓN Y MAPA -->
       <section class="cinema-scene" data-stage="story" data-duration="6500">
         <div class="scene-inner center-stage-pad">
           <h2 class="script-burgundy-title reveal-up">Recepción:</h2>
@@ -222,7 +224,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 7: REGALO / LLUVIA DE SOBRES (01:02 - 01:05) -->
+      <!-- ESCENA 7: REGALO / LLUVIA DE SOBRES -->
       <section class="cinema-scene" data-stage="story" data-duration="6500">
         <div class="scene-inner center-stage-pad">
           <h2 class="script-burgundy-title reveal-up">Regalo:</h2>
@@ -240,7 +242,7 @@
         </div>
       </section>
 
-      <!-- ESCENA 8: MEDALLÓN CIRCULAR DOBLE + MARIPOSAS (01:08 - 01:28) -->
+      <!-- ESCENA 8: MEDALLÓN + CONFIRMACIÓN + EXTRAS -->
       <section class="cinema-scene" data-stage="medallion" data-duration="14000">
         <div class="scene-inner medallion-stage-pad">
           <div class="medallion-stage">
@@ -282,10 +284,15 @@
           </div>
 
           <button type="button" class="btn-burgundy" id="open-rsvp-btn">Confirmar Asistencia</button>
+
+          <div class="extra-pills-row">
+            <a href="./trivia.html" class="mini-pill-link">✦ Trivia de Sofía</a>
+            <a href="./fotos.html" class="mini-pill-link">✦ Álbum de Fotos</a>
+          </div>
         </div>
       </section>
 
-      <!-- ESCENA 9: CIERRE DOBLE HEXÁGONO DORADO ROTADO (01:31 - 01:37) -->
+      <!-- ESCENA 9: CIERRE DOBLE HEXÁGONO -->
       <section class="cinema-scene" data-stage="finale" data-duration="8000">
         <div class="scene-inner finale-stage-pad">
           <div class="closing-top-left reveal-up">
@@ -305,35 +312,56 @@
             </div>
           </div>
 
-          <button type="button" class="scroll-cue" id="replay-btn" style="margin-top: 16px;">↻ Volver a ver desde el inicio</button>
+          <button type="button" class="scroll-cue" id="replay-btn" style="margin-top: 14px;">↻ Volver a ver desde el inicio</button>
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- MODAL RSVP -->
+  <!-- MODAL RSVP DETALLADO -->
   <div class="modal-backdrop" id="rsvp-modal">
     <div class="modal-box">
       <button type="button" class="modal-close" id="close-rsvp-btn">&times;</button>
-      <h2 class="script-burgundy-title" style="font-size: 2.3rem;">Confirmar Asistencia</h2>
-      <p class="address-sub" style="margin-bottom: 14px;">Tus datos se registran en la lista de invitados</p>
+      <h2 class="script-burgundy-title" style="font-size: 2.2rem;">Confirmar Asistencia</h2>
+      <p class="address-sub" style="margin-bottom: 12px; font-size: 0.95rem;">Completá tus datos para la lista del salón</p>
 
       <form id="rsvp-form">
-        <label class="field-label">Nombre y Apellido
-          <input type="text" id="rsvp-name" required placeholder="Ej: Juan Pérez" />
+        <label class="field-label">Nombre y Apellido *
+          <input type="text" id="rsvp-name" required maxlength="80" placeholder="Ej: Juan Pérez" />
         </label>
-        <label class="field-label">¿Asistís al evento?
-          <select id="rsvp-status">
-            <option value="confirmado">Sí, confirmo asistencia</option>
-            <option value="no_asiste">No podré asistir</option>
-          </select>
+
+        <div class="field-row-2">
+          <label class="field-label">WhatsApp / Teléfono
+            <input type="tel" id="rsvp-phone" maxlength="30" placeholder="Ej: 3624 000000" />
+          </label>
+          <label class="field-label">¿Asistís? *
+            <select id="rsvp-status">
+              <option value="confirmado">Sí, asisto</option>
+              <option value="no_asiste">No podré ir</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row-2" id="attendance-extra-fields">
+          <label class="field-label">Cantidad de lugares *
+            <input type="number" id="rsvp-guests" min="1" max="10" value="1" required />
+          </label>
+          <label class="field-label">Menú especial
+            <input type="text" id="rsvp-diet" maxlength="100" placeholder="Ej: Ninguna / Sin TACC" />
+          </label>
+        </div>
+
+        <label class="field-label" id="companions-field" hidden>Nombres de los acompañantes
+          <input type="text" id="rsvp-companions" maxlength="250" placeholder="Ej: María López, Mateo Pérez" />
         </label>
-        <label class="field-label">Cantidad de lugares
-          <input type="number" id="rsvp-guests" min="1" max="10" value="1" required />
+
+        <label class="field-label" id="song-field">¿Qué canción no puede faltar en la fiesta?
+          <input type="text" id="rsvp-song" maxlength="120" placeholder="Ej: Nombre del tema o artista" />
         </label>
-        <label class="field-label">Restricción alimentaria (opcional)
-          <input type="text" id="rsvp-diet" placeholder="Ej: Sin TACC, Vegetariano, Ninguna" />
+
+        <label class="field-label">Mensaje o dedicatoria para Sofía (opcional)
+          <textarea id="rsvp-message" rows="2" maxlength="300" placeholder="Escribí un deseo lindo..."></textarea>
         </label>
 
         <button type="submit" class="btn-burgundy full" id="rsvp-submit-btn">Guardar Confirmación</button>

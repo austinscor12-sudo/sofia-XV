@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -24,15 +25,8 @@
       --no-bg: #FDECEC;
       --no-ink: #991B1B;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-    }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--ink); min-height: 100dvh; }
 
     .login-wrapper {
       min-height: 100dvh;
@@ -42,7 +36,6 @@
       padding: 20px;
       background: radial-gradient(circle at top, #6D0A1B 0%, #240208 100%);
     }
-
     .login-card {
       width: 100%;
       max-width: 390px;
@@ -53,82 +46,30 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
-
-    .brand-tag {
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .serif-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
-      color: var(--burgundy);
-      margin: 4px 0 18px;
-    }
-
-    .field {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 5px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #D4C3A3;
-      border-radius: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--burgundy);
-    }
+    .brand-tag { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .serif-title { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; color: var(--burgundy); margin: 4px 0 18px; }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--burgundy); margin-bottom: 5px; }
+    .field input { width: 100%; padding: 11px 12px; border: 1px solid #D4C3A3; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
       border: 1px solid var(--gold);
       background: linear-gradient(135deg, #8E1226, var(--burgundy-dark));
       color: #FFF9EB;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.6px;
       cursor: pointer;
-      transition: opacity 0.2s;
     }
-
-    .btn:hover { opacity: 0.92; }
     .btn.full { width: 100%; }
-    .btn.outline {
-      background: #FFF;
-      color: var(--burgundy);
-      border-color: var(--burgundy);
-    }
-
-    .error-msg {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: var(--no-ink);
-      min-height: 18px;
-    }
+    .btn.outline { background: #FFF; color: var(--burgundy); border-color: var(--burgundy); }
+    .error-msg { margin-top: 12px; font-size: 0.78rem; color: var(--no-ink); min-height: 18px; }
 
     .dashboard { display: none; }
     .dashboard.active { display: block; }
@@ -144,56 +85,29 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .topbar h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; }
+    .topbar small { display: block; font-size: 0.72rem; color: #F7E199; letter-spacing: 1px; }
 
-    .topbar h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 22px 16px 48px; }
 
-    .topbar small {
-      display: block;
-      font-size: 0.72rem;
-      color: #F7E199;
-      letter-spacing: 1px;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 18px 48px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid #E8DCC4;
-      border-top: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 4px 14px rgba(35, 16, 19, 0.04);
-    }
-
-    .kpi-card span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .kpi-card strong {
-      display: block;
-      font-size: 2rem;
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #D4C3A3;
+      background: #FFF;
       color: var(--burgundy);
-      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .tab-btn.active { background: var(--burgundy); color: #FFF9EB; border-color: var(--gold); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: var(--card); border: 1px solid #E8DCC4; border-top: 3px solid var(--gold); border-radius: 12px; padding: 15px 18px; }
+    .kpi-card span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 600; }
+    .kpi-card strong { display: block; font-size: 1.9rem; color: var(--burgundy); margin-top: 4px; }
 
     .toolbar {
       background: var(--card);
@@ -207,87 +121,39 @@
       justify-content: space-between;
       margin-bottom: 16px;
     }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .filters input, .filters select {
-      padding: 9px 12px;
-      border: 1px solid #D4C3A3;
-      border-radius: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.84rem;
-      background: var(--bg);
-    }
-
-    .filters input { min-width: 220px; flex: 1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .filters input, .filters select { padding: 9px 12px; border: 1px solid #D4C3A3; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.82rem; background: var(--bg); }
+    .filters input { min-width: 210px; flex: 1; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid #E8DCC4;
-      border-radius: 12px;
-      overflow-x: auto;
-      box-shadow: 0 6px 20px rgba(35, 16, 19, 0.05);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.86rem;
-    }
-
-    th {
-      background: #F6EFE2;
-      color: var(--burgundy);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 13px 14px;
-      border-bottom: 1px solid #E5D5B7;
-    }
-
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #F1EAE0;
-      vertical-align: middle;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
+    .table-wrap { background: var(--card); border: 1px solid #E8DCC4; border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem; }
+    th { background: #F6EFE2; color: var(--burgundy); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.7px; padding: 12px; border-bottom: 1px solid #E5D5B7; }
+    td { padding: 11px 12px; border-bottom: 1px solid #F1EAE0; vertical-align: top; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
     .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .badge.no { background: var(--no-bg); color: var(--no-ink); }
+    .btn-del { background: none; border: 1px solid #E5B8B8; color: var(--no-ink); padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
 
-    .btn-del {
-      background: none;
-      border: 1px solid #E5B8B8;
-      color: var(--no-ink);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-
-    .btn-del:hover { background: var(--no-bg); }
-
-    .empty-state {
+    /* Tarjetas QR */
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .qr-card {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px;
       text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
+    }
+    .qr-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--burgundy); margin-bottom: 6px; }
+    .qr-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+    .qr-card canvas { border: 6px solid #FFF; box-shadow: 0 6px 20px rgba(0,0,0,0.1); border-radius: 8px; margin-bottom: 14px; }
+    .qr-url { font-size: 0.7rem; word-break: break-all; color: var(--burgundy); background: var(--bg); padding: 7px; border-radius: 6px; margin-bottom: 14px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #qr-section, #qr-section * { visibility: visible; }
+      #qr-section { position: absolute; left: 0; top: 0; width: 100%; }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
@@ -297,15 +163,14 @@
     <div class="login-card">
       <span class="brand-tag">Umbral Invitaciones</span>
       <h1 class="serif-title">Panel de Invitados</h1>
-
       <form id="login-form">
         <div class="field">
           <label for="admin-email">Correo de acceso</label>
-          <input type="email" id="admin-email" required autocomplete="username" placeholder="admin@umbral.com" />
+          <input type="email" id="admin-email" required autocomplete="username" />
         </div>
         <div class="field">
           <label for="admin-pass">Contraseña</label>
-          <input type="password" id="admin-pass" required autocomplete="current-password" placeholder="••••••••" />
+          <input type="password" id="admin-pass" required autocomplete="current-password" />
         </div>
         <button type="submit" class="btn full" id="login-btn">Ingresar al Panel</button>
         <p class="error-msg" id="login-error"></p>
@@ -316,64 +181,107 @@
   <section class="dashboard" id="dashboard-view">
     <header class="topbar">
       <div>
-        <small>UMBRAL INVITACIONES · CONTROL DE ASISTENCIA</small>
+        <small>UMBRAL INVITACIONES · GESTIÓN DEL EVENTO</small>
         <h1 id="event-header-title">Mis 15 Años — Sofía</h1>
       </div>
       <button type="button" class="btn" id="logout-btn">Cerrar Sesión</button>
     </header>
 
     <main class="container">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <span>Personas Confirmadas</span>
-          <strong id="kpi-personas">0</strong>
-        </div>
-        <div class="kpi-card">
-          <span>Grupos / Familias (Sí)</span>
-          <strong id="kpi-grupos">0</strong>
-        </div>
-        <div class="kpi-card">
-          <span>No Asisten</span>
-          <strong id="kpi-no-asisten">0</strong>
-        </div>
-        <div class="kpi-card">
-          <span>Con Menú Especial</span>
-          <strong id="kpi-dietas">0</strong>
-        </div>
+      <div class="tabs-bar no-print">
+        <button type="button" class="tab-btn active" data-tab="guests-section">Invitados (RSVP)</button>
+        <button type="button" class="tab-btn" data-tab="qr-section">Códigos QR & Cartel de Mesa</button>
+        <button type="button" class="tab-btn" data-tab="trivia-section">Ranking Trivia</button>
       </div>
 
-      <div class="toolbar">
-        <div class="filters">
-          <input type="search" id="search-input" placeholder="Buscar por nombre o dieta..." />
-          <select id="status-filter">
-            <option value="todos">Todos los registros</option>
-            <option value="confirmado">Solo Confirmados</option>
-            <option value="no_asiste">No Asisten</option>
-            <option value="dieta">Con Menú Especial</option>
-          </select>
+      <!-- SECCIÓN 1: INVITADOS -->
+      <section id="guests-section">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Personas Confirmadas</span><strong id="kpi-personas">0</strong></div>
+          <div class="kpi-card"><span>Grupos / Familias</span><strong id="kpi-grupos">0</strong></div>
+          <div class="kpi-card"><span>No Asisten</span><strong id="kpi-no-asisten">0</strong></div>
+          <div class="kpi-card"><span>Menús Especiales</span><strong id="kpi-dietas">0</strong></div>
         </div>
-        <div class="actions">
-          <button type="button" class="btn outline" id="copy-wa-btn">Copiar Resumen WhatsApp</button>
-          <button type="button" class="btn" id="export-csv-btn">Descargar Excel (CSV)</button>
-        </div>
-      </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Invitado / Familia</th>
-              <th>Estado</th>
-              <th>Lugares</th>
-              <th>Menú / Restricción</th>
-              <th>Fecha Registro</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody id="guests-tbody"></tbody>
-        </table>
-        <div class="empty-state" id="empty-state" hidden>No hay registros que coincidan con el filtro.</div>
-      </div>
+        <div class="toolbar">
+          <div class="filters">
+            <input type="search" id="search-input" placeholder="Buscar invitado, acompañante, dieta o canción..." />
+            <select id="status-filter">
+              <option value="todos">Todos los registros</option>
+              <option value="confirmado">Solo Confirmados</option>
+              <option value="no_asiste">No Asisten</option>
+              <option value="dieta">Con Menú Especial</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn outline" id="copy-dj-btn">Copiar Lista DJ</button>
+            <button type="button" class="btn outline" id="copy-wa-btn">Resumen WhatsApp</button>
+            <button type="button" class="btn" id="export-csv-btn">Descargar Excel (CSV)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invitado</th>
+                <th>WhatsApp</th>
+                <th>Estado</th>
+                <th>Lugares & Acompañantes</th>
+                <th>Menú Especial</th>
+                <th>Canción DJ / Mensaje</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="guests-tbody"></tbody>
+          </table>
+          <div id="empty-state" style="text-align:center; padding:30px; color:#777;" hidden>Sin registros.</div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: CÓDIGOS QR -->
+      <section id="qr-section" hidden>
+        <div class="toolbar no-print">
+          <span>Descargá los códigos QR en alta resolución o imprimí esta hoja para las mesas del salón.</span>
+          <button type="button" class="btn" onclick="window.print()">Imprimir Carteles QR</button>
+        </div>
+
+        <div class="qr-grid">
+          <div class="qr-card">
+            <h3>QR Invitación Web</h3>
+            <p>Ideal para tarjetas impresas o enviar como imagen por WhatsApp</p>
+            <canvas id="qr-canvas-invite" width="240" height="240"></canvas>
+            <div class="qr-url" id="url-invite-text"></div>
+            <button type="button" class="btn full no-print" id="dl-qr-invite">Descargar QR Invitación (PNG)</button>
+          </div>
+
+          <div class="qr-card">
+            <h3>QR Álbum de Fotos y Videos</h3>
+            <p>Para colocar en los centros de mesa y que todos suban sus recuerdos</p>
+            <canvas id="qr-canvas-photos" width="240" height="240"></canvas>
+            <div class="qr-url" id="url-photos-text"></div>
+            <button type="button" class="btn full no-print" id="dl-qr-photos">Descargar QR Álbum (PNG)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: RANKING TRIVIA -->
+      <section id="trivia-section" hidden>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Puesto</th>
+                <th>Participante</th>
+                <th>Puntaje</th>
+                <th>Aciertos</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="trivia-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </section>
 
@@ -384,7 +292,9 @@
       cerrarSesionAdmin,
       observarSesionAdmin,
       escucharInvitados,
-      eliminarInvitado
+      eliminarInvitado,
+      escucharRankingTrivia,
+      eliminarPuntajeTrivia
     } from "./js/firebase.js";
 
     const loginView = document.getElementById("login-view");
@@ -392,21 +302,86 @@
     const loginForm = document.getElementById("login-form");
     const loginError = document.getElementById("login-error");
     const tbody = document.getElementById("guests-tbody");
-    const emptyState = document.getElementById("empty-state");
+    const triviaTbody = document.getElementById("trivia-tbody");
 
     document.getElementById("event-header-title").textContent =
       `${CONFIG_EVENTO.tituloPrincipal} — ${CONFIG_EVENTO.nombreQuinceanera}`;
 
+    // Pestañas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["guests-section", "qr-section", "trivia-section"].forEach((id) => {
+          document.getElementById(id).hidden = id !== btn.dataset.tab;
+        });
+      });
+    });
+
+    // Generador de QR estilizado en Canvas
+    function dibujarQR(canvasId, text) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const qr = qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+
+      const count = qr.getModuleCount();
+      const size = canvas.width;
+      const pad = 16;
+      const cell = (size - pad * 2) / count;
+
+      ctx.fillStyle = "#FAF7F2";
+      ctx.fillRect(0, 0, size, size);
+      ctx.strokeStyle = "#C69320";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, size - 4, size - 4);
+
+      ctx.fillStyle = "#7A0C1E";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(pad + c * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+    }
+
+    const baseUrl = window.location.origin;
+    const inviteUrl = `${baseUrl}/`;
+    const photosUrl = `${baseUrl}/fotos.html`;
+
+    document.getElementById("url-invite-text").textContent = inviteUrl;
+    document.getElementById("url-photos-text").textContent = photosUrl;
+    dibujarQR("qr-canvas-invite", inviteUrl);
+    dibujarQR("qr-canvas-photos", photosUrl);
+
+    function descargarCanvas(canvasId, filename) {
+      const a = document.createElement("a");
+      a.href = document.getElementById(canvasId).toDataURL("image/png");
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById("dl-qr-invite").addEventListener("click", () =>
+      descargarCanvas("qr-canvas-invite", `QR-Invitacion-${CONFIG_EVENTO.eventoId}.png`)
+    );
+    document.getElementById("dl-qr-photos").addEventListener("click", () =>
+      descargarCanvas("qr-canvas-photos", `QR-Album-Fotos-${CONFIG_EVENTO.eventoId}.png`)
+    );
+
     let listaInvitados = [];
-    let unsubscribeSnapshot = null;
+    let unsubGuests = null;
+    let unsubTrivia = null;
 
     observarSesionAdmin((user) => {
       if (user) {
         loginView.style.display = "none";
         dashboardView.classList.add("active");
-        iniciarEscuchaTiempoReal();
+        iniciarEscuchas();
       } else {
-        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        if (unsubGuests) unsubGuests();
+        if (unsubTrivia) unsubTrivia();
         dashboardView.classList.remove("active");
         loginView.style.display = "flex";
       }
@@ -420,9 +395,10 @@
       btn.textContent = "Verificando...";
 
       try {
-        const email = document.getElementById("admin-email").value.trim();
-        const pass = document.getElementById("admin-pass").value;
-        await iniciarSesionAdmin(email, pass);
+        await iniciarSesionAdmin(
+          document.getElementById("admin-email").value.trim(),
+          document.getElementById("admin-pass").value
+        );
         loginForm.reset();
       } catch {
         loginError.textContent = "Correo o contraseña incorrectos.";
@@ -434,39 +410,42 @@
 
     document.getElementById("logout-btn").addEventListener("click", () => cerrarSesionAdmin());
 
-    function iniciarEscuchaTiempoReal() {
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-      unsubscribeSnapshot = escucharInvitados(
-        CONFIG_EVENTO.eventoId,
-        (snapshot) => {
-          listaInvitados = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-          actualizarKPIs();
-          renderizarTabla();
-        },
-        (err) => {
-          console.error("Error leyendo invitados:", err);
-        }
-      );
+    function iniciarEscuchas() {
+      unsubGuests = escucharInvitados(CONFIG_EVENTO.eventoId, (snap) => {
+        listaInvitados = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        actualizarKPIs();
+        renderizarTabla();
+      });
+
+      unsubTrivia = escucharRankingTrivia(CONFIG_EVENTO.eventoId, (snap) => {
+        triviaTbody.innerHTML = "";
+        snap.docs.forEach((d, idx) => {
+          const item = d.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>#${idx + 1}</strong></td><td></td><td><strong>${item.puntaje} pts</strong></td><td>${item.correctas}/${item.total}</td><td></td>`;
+          tr.children[1].textContent = item.nombre;
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn-del";
+          del.textContent = "Eliminar";
+          del.onclick = () => eliminarPuntajeTrivia(CONFIG_EVENTO.eventoId, d.id);
+          tr.children[4].appendChild(del);
+          triviaTbody.appendChild(tr);
+        });
+      });
     }
 
     function actualizarKPIs() {
-      let personas = 0;
-      let grupos = 0;
-      let noAsisten = 0;
-      let dietas = 0;
-
+      let personas = 0, grupos = 0, noAsisten = 0, dietas = 0;
       for (const inv of listaInvitados) {
         if (inv.estado === "confirmado") {
           personas += Number(inv.cantidad) || 1;
           grupos++;
-          if (inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna") {
-            dietas++;
-          }
+          if (inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna") dietas++;
         } else {
           noAsisten++;
         }
       }
-
       document.getElementById("kpi-personas").textContent = personas;
       document.getElementById("kpi-grupos").textContent = grupos;
       document.getElementById("kpi-no-asisten").textContent = noAsisten;
@@ -478,29 +457,27 @@
       const filter = document.getElementById("status-filter").value;
 
       const filtrados = listaInvitados.filter((inv) => {
-        const matchTexto =
-          inv.nombre.toLowerCase().includes(term) ||
-          (inv.menuEspecial || "").toLowerCase().includes(term);
-
-        if (!matchTexto) return false;
+        const blob = `${inv.nombre} ${inv.acompanantes || ""} ${inv.menuEspecial || ""} ${inv.cancionSugerida || ""}`.toLowerCase();
+        if (!blob.includes(term)) return false;
         if (filter === "confirmado") return inv.estado === "confirmado";
         if (filter === "no_asiste") return inv.estado === "no_asiste";
-        if (filter === "dieta") {
-          return inv.estado === "confirmado" && inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna";
-        }
+        if (filter === "dieta") return inv.estado === "confirmado" && inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna";
         return true;
       });
 
       tbody.innerHTML = "";
-      emptyState.hidden = filtrados.length > 0;
+      document.getElementById("empty-state").hidden = filtrados.length > 0;
 
       for (const inv of filtrados) {
         const tr = document.createElement("tr");
 
         const tdNombre = document.createElement("td");
-        const strong = document.createElement("strong");
-        strong.textContent = inv.nombre;
-        tdNombre.appendChild(strong);
+        const st = document.createElement("strong");
+        st.textContent = inv.nombre;
+        tdNombre.appendChild(st);
+
+        const tdTel = document.createElement("td");
+        tdTel.textContent = inv.telefono || "—";
 
         const tdEstado = document.createElement("td");
         const badge = document.createElement("span");
@@ -509,30 +486,34 @@
         tdEstado.appendChild(badge);
 
         const tdCant = document.createElement("td");
-        tdCant.textContent = inv.estado === "confirmado" ? `${inv.cantidad} pers.` : "—";
+        if (inv.estado === "confirmado") {
+          tdCant.textContent = `${inv.cantidad} pers.` + (inv.acompanantes ? ` (${inv.acompanantes})` : "");
+        } else {
+          tdCant.textContent = "—";
+        }
 
         const tdDieta = document.createElement("td");
         tdDieta.textContent = inv.menuEspecial || "Ninguna";
 
-        const tdFecha = document.createElement("td");
-        const fechaObj = inv.creadoEn?.toDate ? inv.creadoEn.toDate() : null;
-        tdFecha.textContent = fechaObj
-          ? fechaObj.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-          : "Recién";
+        const tdExtra = document.createElement("td");
+        const partes = [];
+        if (inv.cancionSugerida) partes.push(`🎵 ${inv.cancionSugerida}`);
+        if (inv.mensajeSofia) partes.push(`💌 "${inv.mensajeSofia}"`);
+        tdExtra.textContent = partes.join(" · ") || "—";
 
         const tdAccion = document.createElement("td");
         const btnDel = document.createElement("button");
         btnDel.type = "button";
         btnDel.className = "btn-del";
         btnDel.textContent = "Eliminar";
-        btnDel.addEventListener("click", async () => {
+        btnDel.onclick = () => {
           if (confirm(`¿Eliminar el registro de ${inv.nombre}?`)) {
-            await eliminarInvitado(CONFIG_EVENTO.eventoId, inv.id);
+            eliminarInvitado(CONFIG_EVENTO.eventoId, inv.id);
           }
-        });
+        };
         tdAccion.appendChild(btnDel);
 
-        tr.append(tdNombre, tdEstado, tdCant, tdDieta, tdFecha, tdAccion);
+        tr.append(tdNombre, tdTel, tdEstado, tdCant, tdDieta, tdExtra, tdAccion);
         tbody.appendChild(tr);
       }
     }
@@ -541,20 +522,21 @@
     document.getElementById("status-filter").addEventListener("change", renderizarTabla);
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
-      const filas = [["Nombre y Apellido", "Estado", "Lugares", "Menu Especial", "Fecha"]];
+      const filas = [["Nombre", "WhatsApp", "Estado", "Lugares", "Acompanantes", "Menu Especial", "Cancion DJ", "Mensaje"]];
       for (const inv of listaInvitados) {
-        const fecha = inv.creadoEn?.toDate ? inv.creadoEn.toDate().toLocaleString("es-AR") : "";
         filas.push([
-          `"${inv.nombre.replace(/"/g, '""')}"`,
+          `"${(inv.nombre || "").replace(/"/g, '""')}"`,
+          `"${(inv.telefono || "").replace(/"/g, '""')}"`,
           inv.estado === "confirmado" ? "Confirmado" : "No asiste",
           inv.estado === "confirmado" ? inv.cantidad : 0,
+          `"${(inv.acompanantes || "").replace(/"/g, '""')}"`,
           `"${(inv.menuEspecial || "Ninguna").replace(/"/g, '""')}"`,
-          `"${fecha}"`
+          `"${(inv.cancionSugerida || "").replace(/"/g, '""')}"`,
+          `"${(inv.mensajeSofia || "").replace(/"/g, '""')}"`
         ]);
       }
       const csv = "\uFEFF" + filas.map((r) => r.join(";")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a");
       a.href = url;
       a.download = `invitados-${CONFIG_EVENTO.eventoId}.csv`;
@@ -564,12 +546,25 @@
 
     document.getElementById("copy-wa-btn").addEventListener("click", (e) => {
       const confirmados = listaInvitados.filter((i) => i.estado === "confirmado");
-      const totalPersonas = confirmados.reduce((acc, i) => acc + (Number(i.cantidad) || 1), 0);
-      const lineas = confirmados.map((i) => `• ${i.nombre} (${i.cantidad}) - Menú: ${i.menuEspecial || "Normal"}`);
-      const texto = `*Resumen Invitados — ${CONFIG_EVENTO.nombreQuinceanera}*\nTotal confirmados: *${totalPersonas} personas*\n\n${lineas.join("\n")}`;
+      const total = confirmados.reduce((acc, i) => acc + (Number(i.cantidad) || 1), 0);
+      const lineas = confirmados.map((i) =>
+        `• ${i.nombre} (${i.cantidad})${i.acompanantes ? ` [${i.acompanantes}]` : ""} - Menú: ${i.menuEspecial || "Normal"}`
+      );
+      navigator.clipboard.writeText(`*Lista Confirmados — ${CONFIG_EVENTO.nombreQuinceanera}*\nTotal: *${total} personas*\n\n${lineas.join("\n")}`);
+      e.target.textContent = "¡Copiado!";
+      setTimeout(() => (e.target.textContent = "Resumen WhatsApp"), 2000);
+    });
+
+    document.getElementById("copy-dj-btn").addEventListener("click", (e) => {
+      const temas = listaInvitados
+        .filter((i) => i.cancionSugerida)
+        .map((i) => `🎵 ${i.cancionSugerida} (pedida por ${i.nombre})`);
+      const texto = temas.length
+        ? `*Temas sugeridos para los 15 de ${CONFIG_EVENTO.nombreQuinceanera}*\n\n${temas.join("\n")}`
+        : "Todavía no hay canciones sugeridas.";
       navigator.clipboard.writeText(texto);
-      e.target.textContent = "¡Resumen copiado!";
-      setTimeout(() => (e.target.textContent = "Copiar Resumen WhatsApp"), 2200);
+      e.target.textContent = "¡Lista DJ copiada!";
+      setTimeout(() => (e.target.textContent = "Copiar Lista DJ"), 2000);
     });
   </script>
 </body>

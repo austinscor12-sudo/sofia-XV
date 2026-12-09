@@ -329,9 +329,28 @@ document.addEventListener("DOMContentLoaded", () => {
     goToSlide((activeIndex + 1) % slides.length);
   });
 
-  // 8. Modal RSVP Firebase
+  // 8. Modal RSVP Detallado Firebase
   const modal = document.getElementById("rsvp-modal");
-  document.getElementById("open-rsvp-btn").addEventListener("click", () => modal.classList.add("open"));
+  const statusSelect = document.getElementById("rsvp-status");
+  const guestsInput = document.getElementById("rsvp-guests");
+  const companionsField = document.getElementById("companions-field");
+  const extraAttendance = document.getElementById("attendance-extra-fields");
+  const songField = document.getElementById("song-field");
+
+  function actualizarCamposRSVP() {
+    const asiste = statusSelect.value === "confirmado";
+    extraAttendance.hidden = !asiste;
+    songField.hidden = !asiste;
+    companionsField.hidden = !asiste || Number(guestsInput.value) <= 1;
+  }
+
+  statusSelect.addEventListener("change", actualizarCamposRSVP);
+  guestsInput.addEventListener("input", actualizarCamposRSVP);
+
+  document.getElementById("open-rsvp-btn").addEventListener("click", () => {
+    actualizarCamposRSVP();
+    modal.classList.add("open");
+  });
   document.getElementById("close-rsvp-btn").addEventListener("click", () => modal.classList.remove("open"));
 
   document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
@@ -340,12 +359,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const feedback = document.getElementById("rsvp-feedback");
     submitBtn.disabled = true;
     submitBtn.textContent = "Guardando...";
+    feedback.textContent = "";
 
     const payload = {
       nombre: document.getElementById("rsvp-name").value.trim(),
-      estado: document.getElementById("rsvp-status").value,
-      cantidad: Number(document.getElementById("rsvp-guests").value),
-      menuEspecial: document.getElementById("rsvp-diet").value.trim() || "Ninguna"
+      telefono: document.getElementById("rsvp-phone").value.trim(),
+      estado: statusSelect.value,
+      cantidad: Number(guestsInput.value) || 1,
+      acompanantes: document.getElementById("rsvp-companions").value.trim(),
+      menuEspecial: document.getElementById("rsvp-diet").value.trim() || "Ninguna",
+      cancionSugerida: document.getElementById("rsvp-song").value.trim(),
+      mensajeSofia: document.getElementById("rsvp-message").value.trim()
     };
 
     try {
@@ -354,10 +378,11 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         modal.classList.remove("open");
         e.target.reset();
+        actualizarCamposRSVP();
         feedback.textContent = "";
       }, 1400);
-    } catch {
-      feedback.textContent = "Error al guardar. Probá de nuevo.";
+    } catch (err) {
+      feedback.textContent = err.message || "Error al guardar. Probá de nuevo.";
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Guardar Confirmación";

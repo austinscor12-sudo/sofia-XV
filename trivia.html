@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivia — Mis 15 Años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --burgundy-deep: #4A0510;
+      --burgundy: #7A0C1E;
+      --gold-mid: #C69320;
+      --ink: #231013;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at center, #3A050E 0%, #160105 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink);
+    }
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-paper);
+      border: 2px solid var(--gold-mid);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.75);
+    }
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+    .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      margin: 6px 0 18px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      background: #FFFDF9;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--gold-mid);
+      background: linear-gradient(135deg, #9E1328, var(--burgundy-deep));
+      color: #FFF9EB;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+    .q-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .options { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #D8C49E;
+      background: #FFFDF9;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .opt-btn.correct { background: #DCFCE7; border-color: #166534; color: #166534; font-weight: 700; }
+    .opt-btn.wrong { background: #FEE2E2; border-color: #991B1B; color: #991B1B; }
+    .ranking-box {
+      margin-top: 20px;
+      text-align: left;
+      background: #FFFDF9;
+      border: 1px solid #E6D6B8;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .ranking-box h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 4px;
+      border-bottom: 1px solid #F3ECE0;
+      font-size: 0.8rem;
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="script-title" id="trivia-title">¿Cuánto conocés a Sofía?</h1>
+    <p class="sub">Respondé rápido para sumar más puntos y subir al podio</p>
+
+    <!-- Pantalla 1: Nombre -->
+    <div id="start-screen">
+      <input type="text" id="player-name" maxlength="50" placeholder="Tu nombre o apodo..." />
+      <button type="button" class="btn" id="start-btn">Comenzar Trivia</button>
+    </div>
+
+    <!-- Pantalla 2: Preguntas -->
+    <div id="quiz-screen" hidden>
+      <div class="q-meta">
+        <span id="q-counter">Pregunta 1/5</span>
+        <span id="q-score">Puntos: 0</span>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <!-- Pantalla 3: Resultado -->
+    <div id="result-screen" hidden>
+      <p style="font-size:0.85rem; margin-bottom:4px;">¡Trivia completada!</p>
+      <h2 id="final-score" style="font-size:2.2rem; color:var(--burgundy); margin-bottom:6px;">0 pts</h2>
+      <p id="final-summary" style="font-size:0.8rem; margin-bottom:14px;"></p>
+      <button type="button" class="btn" id="retry-btn">Jugar de nuevo</button>
+    </div>
+
+    <!-- Ranking en vivo -->
+    <div class="ranking-box">
+      <h3>🏆 Tabla de Posiciones</h3>
+      <div id="ranking-list"><p style="text-align:center; font-size:0.76rem; color:#777;">Cargando ranking...</p></div>
+    </div>
+
+    <a href="./index.html" class="back-link">← Volver a la invitación</a>
+  </main>
+
+  <script type="module">
+    import { CONFIG_EVENTO } from "./js/config.js";
+    import { registrarPuntajeTrivia, escucharRankingTrivia } from "./js/firebase.js";
+
+    const nombreQuince = CONFIG_EVENTO.nombreQuinceanera || "Sofía";
+    document.getElementById("trivia-title").textContent = `¿Cuánto conocés a ${nombreQuince}?`;
+
+    const DEFAULT_PREGUNTAS = [
+      {
+        pregunta: `¿Qué día del mes celebra sus 15 años ${nombreQuince}?`,
+        opciones: [`El ${CONFIG_EVENTO.diaNumero || 2} de ${CONFIG_EVENTO.mesTexto || "Enero"}`, "El 15 de Diciembre", "El 20 de Noviembre"],
+        correcta: 0
+      },
+      {
+        pregunta: `¿Cuál es el color reservado exclusivamente para el vestido de ${nombreQuince}?`,
+        opciones: ["Azul marino", "Borgoña / Bordó", "Verde esmeralda"],
+        correcta: 1
+      },
+      {
+        pregunta: "¿Cuál es la temática especial de esta noche?",
+        opciones: ["Noche de Antifaces / Máscaras", "Fiesta Hawaiana", "Años 80"],
+        correcta: 0
+      },
+      {
+        pregunta: `¿Dónde se realiza la recepción de los 15 de ${nombreQuince}?`,
+        opciones: ["En la playa", CONFIG_EVENTO.salonNombre || "En el salón de eventos", "En un barco"],
+        correcta: 1
+      },
+      {
+        pregunta: "¿Qué no puede faltar en esta fiesta?",
+        opciones: ["Dormirse temprano", "¡Bailar toda la noche y celebrar!", "Quedarse mirando el celular"],
+        correcta: 1
+      }
+    ];
+
+    const preguntas = Array.isArray(CONFIG_EVENTO.triviaPreguntas) && CONFIG_EVENTO.triviaPreguntas.length
+      ? CONFIG_EVENTO.triviaPreguntas
+      : DEFAULT_PREGUNTAS;
+
+    let playerName = "";
+    let idx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let questionStart = 0;
+    let locked = false;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      const val = document.getElementById("player-name").value.trim();
+      if (val.length < 2) {
+        alert("Ingresá tu nombre o apodo para jugar.");
+        return;
+      }
+      playerName = val;
+      idx = 0;
+      score = 0;
+      correctCount = 0;
+      startScreen.hidden = true;
+      resultScreen.hidden = true;
+      quizScreen.hidden = false;
+      mostrarPregunta();
+    });
+
+    function mostrarPregunta() {
+      locked = false;
+      questionStart = Date.now();
+      const item = preguntas[idx];
+      document.getElementById("q-counter").textContent = `Pregunta ${idx + 1}/${preguntas.length}`;
+      document.getElementById("q-score").textContent = `Puntos: ${score}`;
+      document.getElementById("q-text").textContent = item.pregunta;
+
+      const box = document.getElementById("q-options");
+      box.innerHTML = "";
+      item.opciones.forEach((op, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = op;
+        btn.addEventListener("click", () => responder(i, btn));
+        box.appendChild(btn);
+      });
+    }
+
+    function responder(selected, btnEl) {
+      if (locked) return;
+      locked = true;
+      const item = preguntas[idx];
+      const allBtns = document.querySelectorAll(".opt-btn");
+
+      if (selected === item.correcta) {
+        btnEl.classList.add("correct");
+        const elapsedSec = (Date.now() - questionStart) / 1000;
+        const speedBonus = Math.max(0, Math.round((10 - elapsedSec) * 15));
+        score += 100 + speedBonus;
+        correctCount++;
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.correcta]) allBtns[item.correcta].classList.add("correct");
+      }
+
+      document.getElementById("q-score").textContent = `Puntos: ${score}`;
+
+      setTimeout(async () => {
+        idx++;
+        if (idx < preguntas.length) {
+          mostrarPregunta();
+        } else {
+          quizScreen.hidden = true;
+          resultScreen.hidden = false;
+          document.getElementById("final-score").textContent = `${score} pts`;
+          document.getElementById("final-summary").textContent =
+            `Acertaste ${correctCount} de ${preguntas.length} preguntas`;
+          try {
+            await registrarPuntajeTrivia(CONFIG_EVENTO.eventoId, {
+              nombre: playerName,
+              puntaje: score,
+              correctas: correctCount,
+              total: preguntas.length
+            });
+          } catch (err) {
+            console.warn(err.message);
+          }
+        }
+      }, 950);
+    }
+
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      resultScreen.hidden = true;
+      startScreen.hidden = false;
+    });
+
+    // Ranking en tiempo real
+    const rankingList = document.getElementById("ranking-list");
+    escucharRankingTrivia(CONFIG_EVENTO.eventoId, (snap) => {
+      const items = snap.docs.map((d) => d.data());
+      rankingList.innerHTML = "";
+      if (!items.length) {
+        rankingList.innerHTML = `<p style="text-align:center; font-size:0.76rem; color:#777;">¡Sé el primero en jugar!</p>`;
+        return;
+      }
+      items.forEach((row, i) => {
+        const div = document.createElement("div");
+        div.className = "rank-row";
+        const left = document.createElement("span");
+        const medal = i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : `${i + 1}. `;
+        left.textContent = medal + row.nombre;
+        const right = document.createElement("strong");
+        right.style.color = "#7A0C1E";
+        right.textContent = `${row.puntaje} pts`;
+        div.append(left, right);
+        rankingList.appendChild(div);
+      });
+    });
+  </script>
+</body>
+</html>

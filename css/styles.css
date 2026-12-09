@@ -1079,3 +1079,57 @@ body {
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* =========================================
+   8. COMPLEMENTOS RSVP DETALLADO Y EXTRAS
+========================================= */
+.extra-pills-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mini-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--gold-mid);
+  background: rgba(255, 253, 249, 0.9);
+  color: var(--burgundy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.mini-pill-link:hover {
+  background: #F5E8CE;
+  transform: translateY(-1px);
+}
+
+.modal-box {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field-label textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 8px;
+  background: #FFFDF9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  resize: vertical;
+}

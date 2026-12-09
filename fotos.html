@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álbum de Fotos y Videos — Mis 15 Años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --burgundy-deep: #4A0510;
+      --burgundy: #7A0C1E;
+      --gold-mid: #C69320;
+      --gold-light: #F7E199;
+      --ink: #231013;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at center, #3A050E 0%, #160105 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-paper);
+      border: 2px solid var(--gold-mid);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.7rem;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin: 10px 0 20px;
+      line-height: 1.45;
+    }
+    .steps {
+      text-align: left;
+      background: #FFFDF9;
+      border: 1px solid #E6D6B8;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+    .steps li { margin-left: 16px; margin-bottom: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #9E1328, var(--burgundy-deep));
+      color: #FFF9EB;
+      border: 1.5px solid var(--gold-mid);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.disabled {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="script-title" id="page-title">Recuerdos de la Noche</h1>
+    <p class="subtitle">¡Queremos ver la fiesta desde tus ojos! Subí tus mejores fotos y videos al álbum compartido.</p>
+
+    <ol class="steps">
+      <li>Tocá el botón <strong>Subir Fotos y Videos</strong>.</li>
+      <li>Seleccioná desde tu galería todas las fotos o videos que sacaste en la fiesta.</li>
+      <li>Se guardan en calidad original para que Sofía y su familia tengan todos los recuerdos juntos.</li>
+    </ol>
+
+    <a id="album-btn" href="#" target="_blank" rel="noopener" class="btn">Subir Fotos y Videos</a>
+    <p id="album-status" style="margin-top:10px; font-family:'Montserrat',sans-serif; font-size:0.74rem; color:#7A0C1E;"></p>
+
+    <a href="./index.html" class="back-link">← Volver a la invitación</a>
+  </main>
+
+  <script type="module">
+    import { CONFIG_EVENTO } from "./js/config.js";
+    document.getElementById("page-title").textContent = `Los 15 de ${CONFIG_EVENTO.nombreQuinceanera}`;
+
+    const btn = document.getElementById("album-btn");
+    const status = document.getElementById("album-status");
+    const url = (CONFIG_EVENTO.albumFotosUrl || "").trim();
+
+    if (url && url.startsWith("http")) {
+      btn.href = url;
+    } else {
+      btn.classList.add("disabled");
+      btn.textContent = "Álbum disponible el día de la fiesta";
+      status.textContent = "Pronto habilitaremos el enlace directo para subir tus fotos.";
+    }
+  </script>
+</body>
+</html>
