@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel de Invitados — Umbral Invitaciones</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --burgundy-dark: #4A0510;
+      --burgundy: #7A0C1E;
+      --gold: #C69320;
+      --ink: #231013;
+      --muted: #6E5A5D;
+      --ok-bg: #E7F6EC;
+      --ok-ink: #166534;
+      --no-bg: #FDECEC;
+      --no-ink: #991B1B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+    }
+
+    .login-wrapper {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #6D0A1B 0%, #240208 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--burgundy);
+      margin: 4px 0 18px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #D4C3A3;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #8E1226, var(--burgundy-dark));
+      color: #FFF9EB;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn.full { width: 100%; }
+    .btn.outline {
+      background: #FFF;
+      color: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--no-ink);
+      min-height: 18px;
+    }
+
+    .dashboard { display: none; }
+    .dashboard.active { display: block; }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: #FFF9EB;
+      padding: 16px 24px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .topbar small {
+      display: block;
+      font-size: 0.72rem;
+      color: #F7E199;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid #E8DCC4;
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(35, 16, 19, 0.04);
+    }
+
+    .kpi-card span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--burgundy);
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid #E8DCC4;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .filters input, .filters select {
+      padding: 9px 12px;
+      border: 1px solid #D4C3A3;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      background: var(--bg);
+    }
+
+    .filters input { min-width: 220px; flex: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid #E8DCC4;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 6px 20px rgba(35, 16, 19, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #F6EFE2;
+      color: var(--burgundy);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 13px 14px;
+      border-bottom: 1px solid #E5D5B7;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #F1EAE0;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.no { background: var(--no-bg); color: var(--no-ink); }
+
+    .btn-del {
+      background: none;
+      border: 1px solid #E5B8B8;
+      color: var(--no-ink);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .btn-del:hover { background: var(--no-bg); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="login-wrapper" id="login-view">
+    <div class="login-card">
+      <span class="brand-tag">Umbral Invitaciones</span>
+      <h1 class="serif-title">Panel de Invitados</h1>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-email">Correo de acceso</label>
+          <input type="email" id="admin-email" required autocomplete="username" placeholder="admin@umbral.com" />
+        </div>
+        <div class="field">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn full" id="login-btn">Ingresar al Panel</button>
+        <p class="error-msg" id="login-error"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dashboard" id="dashboard-view">
+    <header class="topbar">
+      <div>
+        <small>UMBRAL INVITACIONES · CONTROL DE ASISTENCIA</small>
+        <h1 id="event-header-title">Mis 15 Años — Sofía</h1>
+      </div>
+      <button type="button" class="btn" id="logout-btn">Cerrar Sesión</button>
+    </header>
+
+    <main class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Personas Confirmadas</span>
+          <strong id="kpi-personas">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Grupos / Familias (Sí)</span>
+          <strong id="kpi-grupos">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>No Asisten</span>
+          <strong id="kpi-no-asisten">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Con Menú Especial</span>
+          <strong id="kpi-dietas">0</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Buscar por nombre o dieta..." />
+          <select id="status-filter">
+            <option value="todos">Todos los registros</option>
+            <option value="confirmado">Solo Confirmados</option>
+            <option value="no_asiste">No Asisten</option>
+            <option value="dieta">Con Menú Especial</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn outline" id="copy-wa-btn">Copiar Resumen WhatsApp</button>
+          <button type="button" class="btn" id="export-csv-btn">Descargar Excel (CSV)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Invitado / Familia</th>
+              <th>Estado</th>
+              <th>Lugares</th>
+              <th>Menú / Restricción</th>
+              <th>Fecha Registro</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="guests-tbody"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state" hidden>No hay registros que coincidan con el filtro.</div>
+      </div>
+    </main>
+  </section>
+
+  <script type="module">
+    import { CONFIG_EVENTO } from "./js/config.js";
+    import {
+      iniciarSesionAdmin,
+      cerrarSesionAdmin,
+      observarSesionAdmin,
+      escucharInvitados,
+      eliminarInvitado
+    } from "./js/firebase.js";
+
+    const loginView = document.getElementById("login-view");
+    const dashboardView = document.getElementById("dashboard-view");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const tbody = document.getElementById("guests-tbody");
+    const emptyState = document.getElementById("empty-state");
+
+    document.getElementById("event-header-title").textContent =
+      `${CONFIG_EVENTO.tituloPrincipal} — ${CONFIG_EVENTO.nombreQuinceanera}`;
+
+    let listaInvitados = [];
+    let unsubscribeSnapshot = null;
+
+    observarSesionAdmin((user) => {
+      if (user) {
+        loginView.style.display = "none";
+        dashboardView.classList.add("active");
+        iniciarEscuchaTiempoReal();
+      } else {
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        dashboardView.classList.remove("active");
+        loginView.style.display = "flex";
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("login-btn");
+      loginError.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const email = document.getElementById("admin-email").value.trim();
+        const pass = document.getElementById("admin-pass").value;
+        await iniciarSesionAdmin(email, pass);
+        loginForm.reset();
+      } catch {
+        loginError.textContent = "Correo o contraseña incorrectos.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar al Panel";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => cerrarSesionAdmin());
+
+    function iniciarEscuchaTiempoReal() {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeSnapshot = escucharInvitados(
+        CONFIG_EVENTO.eventoId,
+        (snapshot) => {
+          listaInvitados = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          actualizarKPIs();
+          renderizarTabla();
+        },
+        (err) => {
+          console.error("Error leyendo invitados:", err);
+        }
+      );
+    }
+
+    function actualizarKPIs() {
+      let personas = 0;
+      let grupos = 0;
+      let noAsisten = 0;
+      let dietas = 0;
+
+      for (const inv of listaInvitados) {
+        if (inv.estado === "confirmado") {
+          personas += Number(inv.cantidad) || 1;
+          grupos++;
+          if (inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna") {
+            dietas++;
+          }
+        } else {
+          noAsisten++;
+        }
+      }
+
+      document.getElementById("kpi-personas").textContent = personas;
+      document.getElementById("kpi-grupos").textContent = grupos;
+      document.getElementById("kpi-no-asisten").textContent = noAsisten;
+      document.getElementById("kpi-dietas").textContent = dietas;
+    }
+
+    function renderizarTabla() {
+      const term = document.getElementById("search-input").value.toLowerCase().trim();
+      const filter = document.getElementById("status-filter").value;
+
+      const filtrados = listaInvitados.filter((inv) => {
+        const matchTexto =
+          inv.nombre.toLowerCase().includes(term) ||
+          (inv.menuEspecial || "").toLowerCase().includes(term);
+
+        if (!matchTexto) return false;
+        if (filter === "confirmado") return inv.estado === "confirmado";
+        if (filter === "no_asiste") return inv.estado === "no_asiste";
+        if (filter === "dieta") {
+          return inv.estado === "confirmado" && inv.menuEspecial && inv.menuEspecial.toLowerCase() !== "ninguna";
+        }
+        return true;
+      });
+
+      tbody.innerHTML = "";
+      emptyState.hidden = filtrados.length > 0;
+
+      for (const inv of filtrados) {
+        const tr = document.createElement("tr");
+
+        const tdNombre = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = inv.nombre;
+        tdNombre.appendChild(strong);
+
+        const tdEstado = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge " + (inv.estado === "confirmado" ? "ok" : "no");
+        badge.textContent = inv.estado === "confirmado" ? "Confirmado" : "No asiste";
+        tdEstado.appendChild(badge);
+
+        const tdCant = document.createElement("td");
+        tdCant.textContent = inv.estado === "confirmado" ? `${inv.cantidad} pers.` : "—";
+
+        const tdDieta = document.createElement("td");
+        tdDieta.textContent = inv.menuEspecial || "Ninguna";
+
+        const tdFecha = document.createElement("td");
+        const fechaObj = inv.creadoEn?.toDate ? inv.creadoEn.toDate() : null;
+        tdFecha.textContent = fechaObj
+          ? fechaObj.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+          : "Recién";
+
+        const tdAccion = document.createElement("td");
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn-del";
+        btnDel.textContent = "Eliminar";
+        btnDel.addEventListener("click", async () => {
+          if (confirm(`¿Eliminar el registro de ${inv.nombre}?`)) {
+            await eliminarInvitado(CONFIG_EVENTO.eventoId, inv.id);
+          }
+        });
+        tdAccion.appendChild(btnDel);
+
+        tr.append(tdNombre, tdEstado, tdCant, tdDieta, tdFecha, tdAccion);
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderizarTabla);
+    document.getElementById("status-filter").addEventListener("change", renderizarTabla);
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const filas = [["Nombre y Apellido", "Estado", "Lugares", "Menu Especial", "Fecha"]];
+      for (const inv of listaInvitados) {
+        const fecha = inv.creadoEn?.toDate ? inv.creadoEn.toDate().toLocaleString("es-AR") : "";
+        filas.push([
+          `"${inv.nombre.replace(/"/g, '""')}"`,
+          inv.estado === "confirmado" ? "Confirmado" : "No asiste",
+          inv.estado === "confirmado" ? inv.cantidad : 0,
+          `"${(inv.menuEspecial || "Ninguna").replace(/"/g, '""')}"`,
+          `"${fecha}"`
+        ]);
+      }
+      const csv = "\uFEFF" + filas.map((r) => r.join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `invitados-${CONFIG_EVENTO.eventoId}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copy-wa-btn").addEventListener("click", (e) => {
+      const confirmados = listaInvitados.filter((i) => i.estado === "confirmado");
+      const totalPersonas = confirmados.reduce((acc, i) => acc + (Number(i.cantidad) || 1), 0);
+      const lineas = confirmados.map((i) => `• ${i.nombre} (${i.cantidad}) - Menú: ${i.menuEspecial || "Normal"}`);
+      const texto = `*Resumen Invitados — ${CONFIG_EVENTO.nombreQuinceanera}*\nTotal confirmados: *${totalPersonas} personas*\n\n${lineas.join("\n")}`;
+      navigator.clipboard.writeText(texto);
+      e.target.textContent = "¡Resumen copiado!";
+      setTimeout(() => (e.target.textContent = "Copiar Resumen WhatsApp"), 2200);
+    });
+  </script>
+</body>
+</html>
