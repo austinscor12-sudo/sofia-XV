@@ -53,6 +53,7 @@ export const CONFIG_EVENTO = {
 
   // 7. CIERRE Y WHATSAPP DE RESPALDO
   textoCierre: "¡Te esperamos!",
+  albumFotosUrl: "https://photos.app.goo.gl/jyKbqZdjGumvEaww5",
   whatsappRespaldo: "5493794048564",
 
   // 8. ARCHIVOS MULTIMEDIA
@@ -64,6 +65,4 @@ export const CONFIG_EVENTO = {
     imgZapatos: "",
     imgFondoSobre: ""
   }
-
-  albumFotosUrl: "https://photos.app.goo.gl/jyKbqZdjGumvEaww5",
 };
