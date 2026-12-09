@@ -10,6 +10,10 @@
   --gold-foil: linear-gradient(135deg, #8C6214 0%, #F5DC89 45%, #C69320 75%, #FFF2B8 100%);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -208,7 +212,6 @@ body {
   box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
 }
 
-/* En PC se encuadra como una invitación vertical de lujo */
 @media (min-width: 560px) {
   .invitation-frame {
     height: min(860px, 95dvh);
@@ -216,6 +219,39 @@ body {
     border: 1.5px solid rgba(212, 175, 55, 0.45);
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.18);
   }
+}
+
+/* Barra superior de progreso cinematográfico (estilo Stories) */
+.cinema-progress-bar {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  z-index: 45;
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.prog-seg {
+  flex: 1;
+  height: 3px;
+  background: rgba(122, 12, 30, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.prog-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--burgundy));
+  transition: width 0.1s linear;
+}
+
+.prog-seg.done .prog-fill {
+  width: 100% !important;
+  transition: none;
 }
 
 /* Contenedor interno con Scroll-Snap súper fluido */
@@ -327,7 +363,7 @@ body {
 /* Antifaz superior fijo */
 .stage-top-mask {
   position: absolute;
-  top: clamp(12px, 2vh, 20px);
+  top: clamp(18px, 2.6vh, 26px);
   left: 50%;
   transform: translate3d(-50%, -20px, 0) scale(0.84);
   opacity: 0;
@@ -341,7 +377,7 @@ body {
   transform: translate3d(-50%, 0, 0) scale(0.84);
 }
 
-/* Quinceañera inferior fija (proporcional a la altura de pantalla) */
+/* Quinceañera inferior fija */
 .stage-bottom-girl {
   position: absolute;
   bottom: -6px;
@@ -366,58 +402,38 @@ body {
   object-fit: contain;
 }
 
-/* Controles flotantes (Música + Puntos de escena) */
-.music-btn {
+/* Botones flotantes (Play/Pausa cine + Música) */
+.floating-controls {
   position: absolute;
   bottom: 14px;
   right: 14px;
   z-index: 50;
-  width: 40px;
-  height: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1.5px solid var(--gold-light);
   background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
   color: var(--gold-light);
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.72rem;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
+.music-btn { display: none; }
 .music-btn.visible { display: flex; }
 .music-btn.playing svg { animation: spinSlow 6s linear infinite; }
 
-.scene-rail {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.rail-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--gold-dark);
-  background: rgba(255, 253, 249, 0.65);
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.rail-dot.active {
-  background: var(--burgundy);
-  border-color: var(--burgundy);
-  transform: scale(1.35);
-}
-
 /* =========================================
-   2. ESCENAS DE PANTALLA COMPLETA (SNAP)
+   2. ESCENAS DE PANTALLA COMPLETA (DISOLVENCIA CINEMATOGRÁFICA)
 ========================================= */
 .cinema-scene {
   position: relative;
@@ -429,36 +445,37 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 20px;
+  padding: 18px 20px;
   text-align: center;
 }
 
 .scene-inner {
   width: 100%;
   opacity: 0;
-  transform: translate3d(0, 18px, 0) scale(0.985);
-  will-change: transform, opacity;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(4px);
+  transform: translate3d(0, 14px, 0) scale(0.975);
+  will-change: transform, opacity, filter;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
 }
 
 .cinema-scene.is-active .scene-inner {
   opacity: 1;
+  filter: blur(0);
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Reserva espacio exacto arriba (antifaz) y abajo (quinceañera) */
 .center-stage-pad {
-  padding-top: clamp(64px, 10vh, 86px);
+  padding-top: clamp(68px, 10vh, 88px);
   padding-bottom: clamp(138px, 21vh, 180px);
 }
 
 .medallion-stage-pad {
-  padding-top: clamp(14px, 2vh, 24px);
+  padding-top: clamp(16px, 2.2vh, 26px);
   padding-bottom: clamp(136px, 20vh, 175px);
 }
 
 .finale-stage-pad {
-  padding-top: 8px;
+  padding-top: 12px;
   padding-bottom: 24px;
 }
 
@@ -468,7 +485,7 @@ body {
 .double-rect-frame {
   position: relative;
   width: 100%;
-  padding: clamp(20px, 3vh, 30px) 14px 10px;
+  padding: clamp(22px, 3vh, 30px) 14px 10px;
   border: 1.8px solid var(--gold-mid);
   background: rgba(255, 253, 249, 0.45);
 }
@@ -556,9 +573,9 @@ body {
   background: none;
   border: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--burgundy);
   cursor: pointer;
@@ -879,7 +896,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  animation: popIn 0.4s ease;
+  animation: popIn 0.45s ease;
 }
 
 .medallion-slide.active { display: flex; }

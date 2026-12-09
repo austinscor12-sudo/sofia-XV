@@ -48,10 +48,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("envelope-backdrop").style.backgroundImage = `url('${CONFIG_EVENTO.media.imgFondoSobre}')`;
   }
 
+  // Asegurar que la sección de video opcional esté eliminada del flujo si no hay video
+  const vidSection = document.getElementById("optional-video-section");
   if (CONFIG_EVENTO.media.videoDestacado) {
-    const vidSection = document.getElementById("optional-video-section");
     document.getElementById("custom-event-video").src = CONFIG_EVENTO.media.videoDestacado;
     vidSection.hidden = false;
+  } else if (vidSection) {
+    vidSection.remove();
   }
 
   // 3. Partículas de polvo dorado
@@ -98,50 +101,74 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 5. Director Cinematográfico dentro del contenedor scroll-snap
+  // 5. Director Cinematográfico (Auto-Play estilo video + control manual fluido)
   function iniciarDirectorCinematografico() {
     const viewport = document.getElementById("cinema-viewport");
-    const rail = document.getElementById("scene-rail");
+    const progressBar = document.getElementById("cinema-progress-bar");
+    const playToggle = document.getElementById("cinema-play-toggle");
+    const playIcon = document.getElementById("play-icon");
+
     const topMask = document.getElementById("stage-top-mask");
     const bottomGirl = document.getElementById("stage-bottom-girl");
     const roseTR = document.getElementById("rose-tr");
     const roseBL = document.getElementById("rose-bl");
     const wcBottom = document.getElementById("wc-bottom");
 
-    const visibleScenes = Array.from(document.querySelectorAll(".cinema-scene")).filter((s) => !s.hidden);
+    const scenes = Array.from(document.querySelectorAll(".cinema-scene"));
+    let currentIdx = 0;
+    let isPlaying = true;
+    let sceneElapsed = 0;
+    let lastTick = performance.now();
 
-    // Crear puntos laterales para navegar fácil en PC
-    visibleScenes.forEach((scene, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "rail-dot" + (idx === 0 ? " active" : "");
-      btn.ariaLabel = `Escena ${idx + 1}`;
-      btn.addEventListener("click", () => {
-        scene.scrollIntoView({ behavior: "smooth" });
-      });
-      rail.appendChild(btn);
+    // Crear segmentos de la barra superior estilo Stories
+    scenes.forEach((scene, idx) => {
+      const seg = document.createElement("div");
+      seg.className = "prog-seg";
+      seg.innerHTML = `<div class="prog-fill"></div>`;
+      seg.addEventListener("click", () => irAEscena(idx));
+      progressBar.appendChild(seg);
     });
 
-    const railDots = rail.querySelectorAll(".rail-dot");
+    const segments = Array.from(progressBar.querySelectorAll(".prog-seg"));
+    const fills = Array.from(progressBar.querySelectorAll(".prog-fill"));
 
-    document.getElementById("next-scene-btn")?.addEventListener("click", () => {
-      if (visibleScenes[1]) visibleScenes[1].scrollIntoView({ behavior: "smooth" });
+    function setPlaying(state) {
+      isPlaying = state;
+      playIcon.textContent = isPlaying ? "❚❚" : "▶";
+      lastTick = performance.now();
+    }
+
+    playToggle.addEventListener("click", () => setPlaying(!isPlaying));
+
+    function irAEscena(idx) {
+      const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
+      scenes[clamped].scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("next-scene-btn")?.addEventListener("click", () => irAEscena(1));
+    document.getElementById("replay-btn")?.addEventListener("click", () => {
+      irAEscena(0);
+      setPlaying(true);
     });
 
-    // Teclas arriba/abajo en PC
+    // Navegación con teclado en PC
     window.addEventListener("keydown", (e) => {
       if (document.getElementById("rsvp-modal").classList.contains("open")) return;
-      const currentIdx = visibleScenes.findIndex((s) => s.classList.contains("is-active"));
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
-        const next = visibleScenes[Math.min(visibleScenes.length - 1, currentIdx + 1)];
-        next?.scrollIntoView({ behavior: "smooth" });
+        irAEscena(currentIdx + 1);
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
         e.preventDefault();
-        const prev = visibleScenes[Math.max(0, currentIdx - 1)];
-        prev?.scrollIntoView({ behavior: "smooth" });
+        irAEscena(currentIdx - 1);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        setPlaying(!isPlaying);
       }
     });
+
+    // Pausar automáticamente cuando el usuario interactúa con botones o abre el alias
+    document.getElementById("toggle-alias-btn")?.addEventListener("click", () => setPlaying(false));
+    document.getElementById("maps-link")?.addEventListener("click", () => setPlaying(false));
 
     function actualizarEscenario(stageMode) {
       if (stageMode === "hero") {
@@ -172,9 +199,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function activarEscena(scene) {
-      const idx = visibleScenes.indexOf(scene);
-      visibleScenes.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-      railDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      const idx = scenes.indexOf(scene);
+      if (idx === -1) return;
+      currentIdx = idx;
+      sceneElapsed = 0;
+      lastTick = performance.now();
+
+      scenes.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+      segments.forEach((seg, i) => {
+        seg.classList.toggle("done", i < idx);
+        if (i >= idx) fills[i].style.width = "0%";
+      });
+
       actualizarEscenario(scene.dataset.stage);
       escribirLineasDeEscena(scene);
     }
@@ -187,8 +223,38 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, { root: viewport, threshold: 0.55 });
 
-    visibleScenes.forEach((s) => observer.observe(s));
-    if (visibleScenes[0]) activarEscena(visibleScenes[0]);
+    scenes.forEach((s) => observer.observe(s));
+    if (scenes[0]) activarEscena(scenes[0]);
+
+    // Motor de avance cinematográfico (60 fps)
+    function cinemaTick(now) {
+      const dt = now - lastTick;
+      lastTick = now;
+
+      const modalOpen = document.getElementById("rsvp-modal").classList.contains("open");
+      if (isPlaying && !modalOpen && !document.hidden && scenes[currentIdx]) {
+        const duration = Number(scenes[currentIdx].dataset.duration) || 6500;
+        sceneElapsed += dt;
+        const pct = Math.min(100, (sceneElapsed / duration) * 100);
+        if (fills[currentIdx]) fills[currentIdx].style.width = `${pct}%`;
+
+        // Sincronizar las 4 tarjetas del medallón con el progreso de la escena 8
+        if (scenes[currentIdx].dataset.stage === "medallion") {
+          const slideTarget = Math.min(3, Math.floor((pct / 100) * 4));
+          if (slideTarget !== activeIndex) goToSlide(slideTarget);
+        }
+
+        if (sceneElapsed >= duration) {
+          if (currentIdx < scenes.length - 1) {
+            irAEscena(currentIdx + 1);
+          } else {
+            setPlaying(false); // Al llegar a "¡Te esperamos!" queda en pausa elegante
+          }
+        }
+      }
+      requestAnimationFrame(cinemaTick);
+    }
+    requestAnimationFrame(cinemaTick);
   }
 
   async function escribirLineasDeEscena(scene) {
@@ -197,9 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const lines = scene.querySelectorAll(".typewriter-line");
     let skipAll = false;
-
-    const completeNow = () => { skipAll = true; };
-    scene.addEventListener("click", completeNow, { once: true });
+    scene.addEventListener("click", () => { skipAll = true; }, { once: true });
 
     for (const line of lines) {
       const fullText = CONFIG_EVENTO[line.dataset.bind] || "";
@@ -222,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearInterval(timer);
             resolve();
           }
-        }, 18);
+        }, 20);
       });
     }
   }
@@ -239,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 7. Alias y Carrusel Medallón (con toque para avanzar rápido)
+  // 7. Alias y Carrusel Medallón
   document.getElementById("toggle-alias-btn").addEventListener("click", () => {
     document.getElementById("alias-drawer").classList.toggle("open");
   });
@@ -264,7 +328,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("medallion-swipe-area").addEventListener("click", () => {
     goToSlide((activeIndex + 1) % slides.length);
   });
-  setInterval(() => goToSlide((activeIndex + 1) % slides.length), 4200);
 
   // 8. Modal RSVP Firebase
   const modal = document.getElementById("rsvp-modal");
