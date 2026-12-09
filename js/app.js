@@ -1,11 +1,179 @@
 import { CONFIG_EVENTO } from "./config.js";
 
 const DEFAULT_SVGS = {
-  imgMascara: `<svg width="106" height="50" viewBox="0 0 200 95"><defs><linearGradient id="gMask" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C6214"/><stop offset="50%" stop-color="#F7E199"/><stop offset="100%" stop-color="#C69320"/></linearGradient></defs><path d="M76,24 L86,8 L100,18 L114,8 L124,24 Z" fill="url(#gMask)"/><path d="M22,42 C38,22 72,22 100,32 C128,22 162,22 178,42 C185,54 174,76 150,76 C128,76 112,62 100,62 C88,62 72,76 50,76 C26,76 15,54 22,42 Z" fill="url(#gMask)" stroke="#7A0C1E" stroke-width="2.5"/><ellipse cx="64" cy="49" rx="19" ry="9" transform="rotate(-8 64 49)" fill="#FAF7F2"/><ellipse cx="136" cy="49" rx="19" ry="9" transform="rotate(8 136 49)" fill="#FAF7F2"/><circle cx="100" cy="24" r="4" fill="#9E1328"/></svg>`,
-  imgQuinceanera: `<svg viewBox="0 0 180 220"><circle cx="90" cy="34" r="11" fill="#E6C2AD"/><path d="M78,44 Q90,78 102,44 Q108,82 90,94 Q72,82 78,44 Z" fill="#2A1512"/><path d="M74,64 L106,64 L100,92 L80,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/><path d="M80,92 C50,124 24,174 20,208 C65,218 115,218 160,208 C156,174 130,124 100,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="2"/><polygon points="90,96 74,88 78,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><polygon points="90,96 106,88 102,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><path d="M84,106 L74,142 M96,106 L106,142" stroke="#9E1328" stroke-width="4" stroke-linecap="round"/></svg>`,
-  imgZapatos: `<svg width="80" height="56" viewBox="0 0 100 70"><ellipse cx="50" cy="56" rx="44" ry="11" fill="rgba(196,85,108,0.28)"/><path d="M18,48 L36,48 L48,26 L56,28 L42,54 L18,54 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.5"/><path d="M54,28 L54,54 L58,54 L58,32 Z" fill="#8C6214"/></svg>`,
-  butterfly: `<svg viewBox="0 0 40 40"><path d="M20,20 C8,4 2,14 14,22 C4,26 10,36 20,24 C30,36 36,26 26,22 C38,14 32,4 20,20 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.2"/></svg>`,
-  floral: `<svg viewBox="0 0 130 130"><path d="M12,92 Q34,50 86,18" stroke="#C69320" stroke-width="2.5" fill="none"/><ellipse cx="48" cy="48" rx="14" ry="6" transform="rotate(-35 48 48)" fill="#D4AF37"/><ellipse cx="74" cy="30" rx="13" ry="6" transform="rotate(-22 74 30)" fill="#E5C158"/><circle cx="32" cy="34" r="21" fill="#6B0F1A"/><circle cx="32" cy="34" r="13" fill="#9E1328"/><circle cx="60" cy="20" r="14" fill="#7A0C1E"/><circle cx="18" cy="62" r="13" fill="#7A0C1E"/></svg>`
+  // Antifaz veneciano dorado con plumas carmesí y broche corazón (acorde al video)
+  imgMascara: `<svg width="118" height="66" viewBox="0 0 220 120" fill="none">
+    <defs>
+      <linearGradient id="venGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7D5410"/>
+        <stop offset="35%" stop-color="#F7E199"/>
+        <stop offset="68%" stop-color="#C69320"/>
+        <stop offset="100%" stop-color="#8C6214"/>
+      </linearGradient>
+      <linearGradient id="venFeather" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4A0510"/>
+        <stop offset="55%" stop-color="#8F1226"/>
+        <stop offset="100%" stop-color="#B81D35"/>
+      </linearGradient>
+      <radialGradient id="venRuby" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#FF6B81"/>
+        <stop offset="45%" stop-color="#9E1328"/>
+        <stop offset="100%" stop-color="#3E030C"/>
+      </radialGradient>
+    </defs>
+    <!-- Plumas carmesí -->
+    <path d="M98,42 C72,22 48,14 26,18 C46,24 68,32 90,46 Z" fill="url(#venFeather)"/>
+    <path d="M104,40 C86,14 68,4 48,4 C66,12 82,24 98,44 Z" fill="#6E0B1B"/>
+    <path d="M110,38 C104,12 96,2 82,0 C92,10 98,24 105,42 Z" fill="url(#venFeather)"/>
+    <path d="M116,40 C122,16 126,8 118,2 C116,12 114,26 111,42 Z" fill="#5A0714"/>
+    <!-- Cuerpo del antifaz -->
+    <path d="M26,64 C36,42 74,38 110,49 C146,38 184,42 194,64 C202,82 186,108 158,106 C136,105 122,90 110,90 C98,90 84,105 62,106 C34,108 18,82 26,64 Z"
+          fill="url(#venGold)" stroke="#6B470B" stroke-width="2"/>
+    <!-- Filigrana interior -->
+    <path d="M36,66 C52,48 80,48 102,56 M184,66 C168,48 140,48 118,56" stroke="#FFF6D1" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M40,86 C56,98 78,96 94,84 M180,86 C164,98 142,96 126,84" stroke="#7A0C1E" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+    <!-- Ojos -->
+    <path d="M52,70 C62,60 82,61 90,71 C81,80 62,80 52,70 Z" fill="#FAF7F2" stroke="#7A0C1E" stroke-width="1.8"/>
+    <path d="M168,70 C158,60 138,61 130,71 C139,80 158,80 168,70 Z" fill="#FAF7F2" stroke="#7A0C1E" stroke-width="1.8"/>
+    <!-- Broche corazón rubí con perlas -->
+    <circle cx="110" cy="48" r="9.5" fill="#FFFDF9" stroke="#C69320" stroke-width="1.5"/>
+    <path d="M110,54 C104,49 103,44 106.5,42.5 C108.5,41.8 110,43.5 110,43.5 C110,43.5 111.5,41.8 113.5,42.5 C117,44 116,49 110,54 Z" fill="url(#venRuby)"/>
+  </svg>`,
+
+  // Ilustración editorial de quinceañera con vestido borgoña de alta costura y tiara
+  imgQuinceanera: `<svg viewBox="0 0 220 270" fill="none">
+    <defs>
+      <linearGradient id="gownSilk" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#A8162E"/>
+        <stop offset="45%" stop-color="#7A0C1E"/>
+        <stop offset="100%" stop-color="#3E030D"/>
+      </linearGradient>
+      <linearGradient id="gownHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D62845" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#4A0510" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F3D2BE"/>
+        <stop offset="100%" stop-color="#DFB39A"/>
+      </linearGradient>
+      <linearGradient id="tiaraGold" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8C6214"/>
+        <stop offset="50%" stop-color="#F7E199"/>
+        <stop offset="100%" stop-color="#C69320"/>
+      </linearGradient>
+    </defs>
+    <!-- Aura dorada detrás del vestido -->
+    <ellipse cx="110" cy="182" rx="84" ry="74" fill="url(#tiaraGold)" opacity="0.14"/>
+    <!-- Cabello recogido y ondas suaves -->
+    <circle cx="110" cy="24" r="9" fill="#2A1412"/>
+    <path d="M97,36 C91,48 90,62 96,72 C100,60 101,48 103,38 Z" fill="#2A1412"/>
+    <path d="M123,36 C129,48 130,62 124,72 C120,60 119,48 117,38 Z" fill="#2A1412"/>
+    <!-- Cabeza, cuello y hombros -->
+    <ellipse cx="110" cy="36" rx="10.5" ry="12.5" fill="url(#skinTone)"/>
+    <!-- Tiara dorada -->
+    <path d="M100,26 L104,19 L110,23 L116,19 L120,26 Z" fill="url(#tiaraGold)"/>
+    <!-- Cuello y brazos gráciles -->
+    <path d="M106,47 L114,47 L115,58 L105,58 Z" fill="url(#skinTone)"/>
+    <path d="M92,62 C76,78 66,98 58,116 C61,118 64,117 66,115 C74,99 83,83 95,70 Z" fill="url(#skinTone)"/>
+    <path d="M128,62 C144,78 154,98 162,116 C159,118 156,117 154,115 C146,99 137,83 125,70 Z" fill="url(#skinTone)"/>
+    <!-- Corset borgoña con escote corazón y bordado dorado -->
+    <path d="M93,61 C99,57 106,60 110,64 C114,60 121,57 127,61 L122,96 L98,96 Z"
+          fill="url(#gownSilk)" stroke="url(#tiaraGold)" stroke-width="1.5"/>
+    <path d="M101,66 L110,92 L119,66" stroke="#F7E199" stroke-width="1" opacity="0.8"/>
+    <!-- Gran falda de gala con pliegues de seda -->
+    <path d="M98,96 C62,126 30,184 22,246 C52,256 80,258 110,258 C140,258 168,256 198,246 C190,184 158,126 122,96 Z"
+          fill="url(#gownSilk)" stroke="url(#tiaraGold)" stroke-width="2"/>
+    <!-- Pliegues y luces de la falda -->
+    <path d="M104,98 C84,142 66,196 58,252" stroke="#45040E" stroke-width="2.2" opacity="0.65"/>
+    <path d="M110,98 C110,148 110,202 110,257" stroke="#D93854" stroke-width="1.8" opacity="0.45"/>
+    <path d="M116,98 C136,142 154,196 162,252" stroke="#45040E" stroke-width="2.2" opacity="0.65"/>
+    <path d="M100,104 C74,146 50,196 40,248 C56,252 72,254 88,255 C94,200 100,148 106,102 Z" fill="url(#gownHighlight)"/>
+    <!-- Cinturón dorado con moño y caída -->
+    <rect x="97" y="93" width="26" height="5" rx="2.5" fill="url(#tiaraGold)"/>
+    <path d="M110,96 L94,89 L97,104 Z M110,96 L126,89 L123,104 Z" fill="#9E1328" stroke="#F7E199" stroke-width="1"/>
+    <path d="M106,99 C100,122 94,146 88,166 M114,99 C120,122 126,146 132,166" stroke="#C69320" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Destellos dorados en la falda -->
+    <circle cx="78" cy="176" r="1.6" fill="#F7E199"/>
+    <circle cx="142" cy="184" r="1.8" fill="#F7E199"/>
+    <circle cx="96" cy="218" r="1.5" fill="#F7E199"/>
+    <circle cx="128" cy="212" r="1.6" fill="#F7E199"/>
+    <circle cx="64" cy="224" r="1.4" fill="#F7E199"/>
+  </svg>`,
+
+  // Zapatos de fiesta estilo stiletto en oro metálico y suela carmesí
+  imgZapatos: `<svg width="92" height="68" viewBox="0 0 130 92" fill="none">
+    <defs>
+      <linearGradient id="heelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8C6214"/>
+        <stop offset="45%" stop-color="#F7E199"/>
+        <stop offset="100%" stop-color="#C69320"/>
+      </linearGradient>
+    </defs>
+    <!-- Sombra suave -->
+    <ellipse cx="66" cy="80" rx="54" ry="8" fill="rgba(122, 12, 30, 0.16)"/>
+    <!-- Zapato trasero -->
+    <path d="M22,68 C36,68 48,66 58,52 L74,28 L80,31 L64,62 C55,74 38,76 18,75 C15,74 16,68 22,68 Z"
+          fill="#B38219" stroke="#6E4B0C" stroke-width="1.3"/>
+    <path d="M75,31 L75,75 L79,75 L79,34 Z" fill="#6E4B0C"/>
+    <!-- Zapato delantero principal -->
+    <path d="M36,72 C52,72 64,69 75,54 L92,28 L99,31 L82,65 C72,78 52,80 30,79 C26,78 28,72 36,72 Z"
+          fill="url(#heelGold)" stroke="#7A0C1E" stroke-width="1.4"/>
+    <!-- Suela carmesí de lujo -->
+    <path d="M32,79 C52,80 72,78 82,65 L97,35" stroke="#9E1328" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Taco aguja -->
+    <path d="M93,31 L93,79 L97,79 L97,34 Z" fill="url(#heelGold)" stroke="#6E4B0C" stroke-width="1"/>
+    <!-- Pulsera al tobillo con cristal -->
+    <path d="M84,36 L98,36" stroke="#7A0C1E" stroke-width="2"/>
+    <circle cx="84" cy="36" r="2.4" fill="#FFFDF9" stroke="#C69320" stroke-width="1"/>
+    <!-- Destello -->
+    <path d="M46,64 L48,59 L50,64 L55,66 L50,68 L48,73 L46,68 L41,66 Z" fill="#FFFDF9"/>
+  </svg>`,
+
+  // Mariposa dorada con filigrana
+  butterfly: `<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="bfGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8C6214"/>
+        <stop offset="50%" stop-color="#F7E199"/>
+        <stop offset="100%" stop-color="#C69320"/>
+      </linearGradient>
+    </defs>
+    <path d="M24,24 C12,6 3,14 14,25 C5,29 10,41 24,28 C38,41 43,29 34,25 C45,14 36,6 24,24 Z"
+          fill="url(#bfGold)" stroke="#7A0C1E" stroke-width="1.1"/>
+    <path d="M24,14 L24,34 M21,13 C19,10 17,9 15,10 M27,13 C29,10 31,9 33,10" stroke="#7A0C1E" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>`,
+
+  // Ramo de rosas carmesí en capas con hojas doradas (acorde al video)
+  floral: `<svg viewBox="0 0 150 150" fill="none">
+    <defs>
+      <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8C6214"/>
+        <stop offset="50%" stop-color="#F7E199"/>
+        <stop offset="100%" stop-color="#C69320"/>
+      </linearGradient>
+      <radialGradient id="crimsonRose" cx="38%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#C91D38"/>
+        <stop offset="55%" stop-color="#7A0C1E"/>
+        <stop offset="100%" stop-color="#3B030C"/>
+      </radialGradient>
+    </defs>
+    <!-- Tallos y hojas doradas -->
+    <path d="M12,110 Q42,58 104,20" stroke="#C69320" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M56,56 C62,38 78,34 86,42 C76,52 64,56 56,56 Z" fill="url(#goldLeaf)" stroke="#7A5210" stroke-width="0.9"/>
+    <path d="M84,34 C90,18 104,14 112,22 C102,30 92,34 84,34 Z" fill="url(#goldLeaf)" stroke="#7A5210" stroke-width="0.9"/>
+    <path d="M26,86 C12,78 10,62 18,54 C26,64 28,76 26,86 Z" fill="url(#goldLeaf)" stroke="#7A5210" stroke-width="0.9"/>
+    <!-- Rosa principal con pétalos en espiral -->
+    <circle cx="42" cy="44" r="25" fill="url(#crimsonRose)"/>
+    <path d="M24,44 C24,30 42,24 54,32 C62,38 60,54 48,60 C34,66 22,56 24,44 Z" stroke="#D93854" stroke-width="1.3" opacity="0.7"/>
+    <path d="M31,43 C32,34 44,31 50,37 C55,42 52,51 44,54 C36,56 30,50 31,43 Z" stroke="#F47288" stroke-width="1.2" opacity="0.65"/>
+    <path d="M38,43 C39,39 44,38 46,41 C48,44 45,48 41,48 C38,48 37,45 38,43 Z" fill="#4A0510"/>
+    <!-- Rosa secundaria superior -->
+    <circle cx="76" cy="24" r="16" fill="url(#crimsonRose)"/>
+    <path d="M66,24 C67,16 78,14 84,19 C88,24 85,32 77,33 C70,34 65,29 66,24 Z" stroke="#E04862" stroke-width="1.1" opacity="0.7"/>
+    <!-- Rosa secundaria lateral -->
+    <circle cx="22" cy="76" r="15" fill="url(#crimsonRose)"/>
+    <path d="M13,76 C14,68 24,66 30,71 C34,76 31,83 23,84 C17,85 12,80 13,76 Z" stroke="#E04862" stroke-width="1.1" opacity="0.7"/>
+  </svg>`
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -23,11 +191,52 @@ document.addEventListener("DOMContentLoaded", () => {
   let abriendo = false;
   let terminado = false;
 
+  function mostrarCandadoMuestra() {
+    const frame = document.querySelector(".invitation-frame");
+    const viewport = document.getElementById("cinema-viewport");
+    if (!frame || document.getElementById("demo-lock-overlay")) return;
+
+    viewport?.classList.add("is-locked");
+
+    const tel = String(CONFIG_EVENTO.whatsappVentas || "5493794860604").replace(/\D/g, "");
+    const textoDefault = `¡Hola! Ya vi la muestra de la invitación digital "${CONFIG_EVENTO.tituloPrincipal || "Mis 15 Años"} — ${CONFIG_EVENTO.nombreQuinceanera || "Sofía"}" y quiero confirmarla para activarla.`;
+    const mensaje = encodeURIComponent((CONFIG_EVENTO.mensajeWhatsappConfirmacion || "").trim() || textoDefault);
+
+    const lockEl = document.createElement("div");
+    lockEl.id = "demo-lock-overlay";
+    lockEl.className = "demo-lock-overlay";
+    lockEl.innerHTML = `
+      <div class="demo-lock-card">
+        <div style="margin: 0 auto 8px; display:flex; justify-content:center;">${DEFAULT_SVGS.imgMascara}</div>
+        <span class="demo-lock-badge">Vista Previa Exclusiva</span>
+        <h2 class="demo-lock-title">Muestra pendiente de confirmación</h2>
+        <p class="demo-lock-text">
+          Ya viste la apertura animada. Para desbloquear toda la invitación, habilitar la confirmación de invitados (RSVP) y el panel de control, confirmá tu pedido por WhatsApp.
+        </p>
+        <a class="demo-lock-wa-btn" href="https://wa.me/${tel}?text=${mensaje}" target="_blank" rel="noopener">
+          Confirmar por WhatsApp
+        </a>
+        <button type="button" class="demo-lock-replay" id="replay-envelope-lock">↻ Volver a ver el sobre</button>
+      </div>
+    `;
+    frame.appendChild(lockEl);
+
+    document.getElementById("replay-envelope-lock")?.addEventListener("click", () => {
+      window.location.reload();
+    });
+  }
+
   function terminarApertura() {
     if (terminado) return;
     terminado = true;
     envelopeOverlay?.classList.add("is-flashing");
     envelopeOverlay?.classList.add("opened");
+
+    if (CONFIG_EVENTO.modoMuestra === true) {
+      mostrarCandadoMuestra();
+      return;
+    }
+
     if (!directorIniciado) {
       directorIniciado = true;
       iniciarDirectorCinematografico();
@@ -45,7 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
         .catch(() => musicBtn.classList.add("visible"));
     }
 
-    // Si no hay video o falla, hace el destello y sigue igual
     const sinVideo = () => {
       envelopeOverlay?.classList.add("is-flashing");
       setTimeout(terminarApertura, 900);
@@ -56,7 +264,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Destello dorado justo antes de que termine el video
     envelopeVideo.addEventListener("timeupdate", () => {
       const d = envelopeVideo.duration;
       if (d && d - envelopeVideo.currentTime < 0.7) {
@@ -72,7 +279,6 @@ document.addEventListener("DOMContentLoaded", () => {
       intento.catch(sinVideo);
     }
 
-    // Seguro por si el evento "ended" no llega
     const duracionMs = ((envelopeVideo.duration && isFinite(envelopeVideo.duration)) ? envelopeVideo.duration : 10) * 1000;
     setTimeout(terminarApertura, duracionMs + 2500);
   }
@@ -109,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mapsLink.href = CONFIG_EVENTO.googleMapsUrl;
   }
 
-  // 3. Cargar imágenes personalizadas o SVGs de respaldo
+  // 3. Cargar imágenes personalizadas o ilustraciones de lujo
   document.querySelectorAll("[data-media-slot]").forEach((slot) => {
     const key = slot.dataset.mediaSlot;
     const customSrc = media[key];
@@ -127,16 +333,28 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".floral-art").forEach((el) => (el.innerHTML = DEFAULT_SVGS.floral));
 
   const pinIcon = document.querySelector(".gold-pin-icon");
-  if (pinIcon) pinIcon.innerHTML = `<svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><circle cx="12" cy="9.5" r="2.6" fill="#FAF7F2"/></svg>`;
+  if (pinIcon) pinIcon.innerHTML = `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="15" stroke="#C69320" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7"/><path d="M24 42s-12-10.5-12-19.5a12 12 0 1 1 24 0C36 31.5 24 42 24 42z" fill="#D4AF37" stroke="#7A0C1E" stroke-width="1.6"/><circle cx="24" cy="22" r="4.5" fill="#7A0C1E" stroke="#FFFDF9" stroke-width="1.2"/></svg>`;
 
   const envIcon = document.querySelector(".gold-envelope-icon");
-  if (envIcon) envIcon.innerHTML = `<svg width="52" height="40" viewBox="0 0 24 24" fill="none" stroke="#C69320" stroke-width="1.6" style="margin:6px auto;"><rect x="2" y="6" width="20" height="13" rx="2" fill="#FFFDF9"/><path d="M2 8l10 6 10-6"/><path d="M12 13c-1.4-1.3-2.8-2.1-2.8-3.3a1.6 1.6 0 0 1 2.8-1 1.6 1.6 0 0 1 2.8 1c0 1.2-1.4 2-2.8 3.3z" fill="#C69320" stroke="none"/></svg>`;
+  if (envIcon) envIcon.innerHTML = `<svg width="64" height="48" viewBox="0 0 64 48" fill="none" style="margin:6px auto; filter:drop-shadow(0 4px 8px rgba(140,98,20,0.22));"><rect x="4" y="8" width="56" height="34" rx="4" fill="#FFFDF9" stroke="#C69320" stroke-width="2"/><path d="M5 10L32 28L59 10" stroke="#C69320" stroke-width="1.8"/><path d="M5 40L24 24M59 40L40 24" stroke="#E5C158" stroke-width="1.2"/><circle cx="32" cy="27" r="7" fill="#7A0C1E" stroke="#F7E199" stroke-width="1.3"/><path d="M32 30.5c-3.2-2.6-4.2-4.8-2.4-6 1.1-.7 2.4.3 2.4.3s1.3-1 2.4-.3c1.8 1.2.8 3.4-2.4 6z" fill="#F7E199"/></svg>`;
 
   const dressIcon = document.querySelector(".icon-dresscode");
-  if (dressIcon) dressIcon.innerHTML = `<svg width="56" height="48" viewBox="0 0 64 64"><path d="M14 14 L24 14 L27 26 L23 50 L15 50 L11 26 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/><path d="M38 14 L48 14 L46 28 L56 50 L32 50 L40 28 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.3"/></svg>`;
+  if (dressIcon) dressIcon.innerHTML = `<svg width="72" height="58" viewBox="0 0 80 64" fill="none">
+    <!-- Traje de etiqueta -->
+    <path d="M12 14L20 11L26 14L31 11L39 14L36 54H15L12 14Z" fill="#231013" stroke="#C69320" stroke-width="1.4"/>
+    <path d="M21 12L25.5 28L30 12" fill="#FFFDF9"/>
+    <polygon points="22,15 29,15 25.5,18" fill="#7A0C1E"/>
+    <!-- Vestido largo de noche -->
+    <path d="M49 13C52 11 56 12 58 14C60 12 64 11 67 13L64 28L75 55H41L52 28L49 13Z" fill="#C69320" stroke="#7A0C1E" stroke-width="1.4"/>
+    <path d="M52 28H64" stroke="#7A0C1E" stroke-width="1.6"/>
+  </svg>`;
 
   const gownIcon = document.querySelector(".icon-burgundy-gown");
-  if (gownIcon) gownIcon.innerHTML = `<svg width="46" height="48" viewBox="0 0 64 64"><path d="M26 12 L38 12 L36 26 L52 54 L12 54 L28 26 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/></svg>`;
+  if (gownIcon) gownIcon.innerHTML = `<svg width="58" height="60" viewBox="0 0 68 70" fill="none">
+    <path d="M25 12C29 9 32 11 34 13C36 11 39 9 43 12L40 28C50 40 57 53 60 63H8C11 53 18 40 28 28L25 12Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.6"/>
+    <path d="M28 28H40" stroke="#F7E199" stroke-width="1.8"/>
+    <path d="M34 29C30 41 25 52 22 62M34 29C38 41 43 52 46 62" stroke="#45040E" stroke-width="1.4" opacity="0.7"/>
+  </svg>`;
 
   const vidSection = document.getElementById("optional-video-section");
   if (media.videoDestacado && vidSection) {
@@ -218,6 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("keydown", (e) => {
+      if (CONFIG_EVENTO.modoMuestra === true) return;
       if (document.getElementById("rsvp-modal")?.classList.contains("open")) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
@@ -399,6 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
   guestsInput?.addEventListener("input", actualizarCamposRSVP);
 
   document.getElementById("open-rsvp-btn")?.addEventListener("click", () => {
+    if (CONFIG_EVENTO.modoMuestra === true) return;
     actualizarCamposRSVP();
     modal?.classList.add("open");
   });
@@ -406,6 +626,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("rsvp-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (CONFIG_EVENTO.modoMuestra === true) return;
+
     const submitBtn = document.getElementById("rsvp-submit-btn");
     const feedback = document.getElementById("rsvp-feedback");
     if (submitBtn) {

@@ -28,7 +28,7 @@ html, body {
 }
 
 /* =========================================
-   0. PANTALLA DE APERTURA (SOBRE EN VIDEO)
+0. PANTALLA DE APERTURA (SOBRE EN VIDEO)
 ========================================= */
 #envelope-overlay {
   position: fixed;
@@ -131,7 +131,6 @@ html, body {
   50% { opacity: 1; }
 }
 
-/* Al tocar: se van el texto y la ayuda para que se vea el video limpio */
 #envelope-overlay.is-opening .envelope-labels {
   opacity: 0;
   transform: translateY(10px);
@@ -142,7 +141,6 @@ html, body {
   animation: none;
 }
 
-/* Fogonazo dorado al final de la apertura */
 .gold-flash {
   position: absolute;
   inset: 0;
@@ -161,7 +159,6 @@ html, body {
   100% { opacity: 1; transform: scale(1.6); }
 }
 
-/* Luces flotantes (se usan en la invitación) */
 .bokeh {
   position: absolute;
   border-radius: 50%;
@@ -183,7 +180,7 @@ html, body {
 }
 
 /* =========================================
-   1. MARCO PRINCIPAL Y CONTROLES
+1. MARCO PRINCIPAL Y CONTROLES
 ========================================= */
 .invitation-frame {
   position: relative;
@@ -274,7 +271,7 @@ html, body {
 }
 
 /* =========================================
-   2. ESCENARIO PERSISTENTE (TEMÁTICA / FLORES / ANTIFAZ / QUINCEAÑERA)
+2. ESCENARIO PERSISTENTE
 ========================================= */
 .persistent-stage {
   position: absolute;
@@ -283,7 +280,6 @@ html, body {
   z-index: 3;
 }
 
-/* Temática del inicio: cortinas bordó, luces doradas */
 .theme-valance {
   position: absolute;
   top: 0;
@@ -360,15 +356,16 @@ html, body {
 
 .corner-bouquet {
   position: absolute;
-  width: 118px;
-  height: 118px;
+  width: 132px;
+  height: 132px;
   transition: opacity 0.6s ease, transform 0.6s ease;
+  filter: drop-shadow(0 6px 10px rgba(74, 5, 16, 0.22));
 }
 
-.corner-bouquet.top-left { top: -8px; left: -8px; }
-.corner-bouquet.top-right { top: -8px; right: -8px; transform: scaleX(-1); opacity: 0; }
-.corner-bouquet.bottom-left { bottom: -8px; left: -8px; transform: scaleY(-1); opacity: 0; }
-.corner-bouquet.bottom-right { bottom: -8px; right: -8px; transform: scale(-1); }
+.corner-bouquet.top-left { top: -6px; left: -6px; }
+.corner-bouquet.top-right { top: -6px; right: -6px; transform: scaleX(-1); opacity: 0; }
+.corner-bouquet.bottom-left { bottom: -6px; left: -6px; transform: scaleY(-1); opacity: 0; }
+.corner-bouquet.bottom-right { bottom: -6px; right: -6px; transform: scale(-1); }
 
 .corner-bouquet.top-right.visible { opacity: 1; }
 .corner-bouquet.bottom-left.visible { opacity: 1; }
@@ -384,11 +381,12 @@ html, body {
 
 .stage-top-mask {
   position: absolute;
-  top: 38px;
+  top: 34px;
   left: 50%;
   transform: translateX(-50%) translateY(-16px);
   opacity: 0;
   transition: opacity 0.6s ease, transform 0.6s ease;
+  filter: drop-shadow(0 6px 12px rgba(74, 5, 16, 0.24));
 }
 
 .stage-top-mask.visible {
@@ -400,19 +398,20 @@ html, body {
   position: absolute;
   bottom: 8px;
   right: 12px;
-  width: 105px;
+  width: 112px;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.6s ease, transform 0.6s ease;
+  filter: drop-shadow(0 8px 14px rgba(74, 5, 16, 0.24));
 }
 
 .stage-bottom-girl.visible {
-  opacity: 0.92;
+  opacity: 0.95;
   transform: translateY(0);
 }
 
 /* =========================================
-   3. ESCENAS Y PORTADA HERO
+3. ESCENAS Y PORTADA HERO
 ========================================= */
 .cinema-viewport {
   position: relative;
@@ -422,6 +421,11 @@ html, body {
   overflow-y: auto;
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
+}
+
+.cinema-viewport.is-locked {
+  overflow: hidden !important;
+  pointer-events: none;
 }
 
 .cinema-viewport::-webkit-scrollbar {
@@ -462,10 +466,10 @@ html, body {
   border: 2px solid var(--gold-mid);
   outline: 1px solid #E5C158;
   outline-offset: -7px;
-  background: rgba(255, 253, 249, 0.86);
-  padding: 24px 16px 18px;
+  background: rgba(255, 253, 249, 0.88);
+  padding: 20px 16px 16px;
   border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(35, 16, 19, 0.08);
+  box-shadow: 0 12px 32px rgba(35, 16, 19, 0.1);
 }
 
 .double-rect-frame.compact {
@@ -479,14 +483,15 @@ html, body {
 }
 
 .hero-mask {
-  margin: 0 auto 6px;
+  margin: 0 auto 4px;
   display: flex;
   justify-content: center;
+  filter: drop-shadow(0 5px 10px rgba(74, 5, 16, 0.22));
 }
 
 .hero-title-lockup {
   position: relative;
-  margin: 4px 0 8px;
+  margin: 2px 0 6px;
   line-height: 0.95;
 }
 
@@ -515,23 +520,30 @@ html, body {
 
 .butterfly {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 3px 6px rgba(140, 98, 20, 0.28));
 }
 
-.hero-b-left { top: 44%; left: 16px; transform: rotate(-18deg); }
-.hero-b-right { top: 38%; right: 16px; transform: rotate(18deg); }
+.hero-b-left { top: 44%; left: 14px; transform: rotate(-18deg); }
+.hero-b-right { top: 38%; right: 14px; transform: rotate(18deg); }
 
 .hero-bottom-art {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 6px;
+  margin-top: 4px;
 }
 
 .hero-girl {
-  width: 145px;
+  width: 152px;
+  filter: drop-shadow(0 8px 14px rgba(74, 5, 16, 0.22));
+}
+
+.hero-shoes {
+  width: 82px;
+  filter: drop-shadow(0 6px 10px rgba(140, 98, 20, 0.25));
 }
 
 .hero-girl img, .girl-render img, .mask-render img, .shoes-render img {
@@ -555,7 +567,7 @@ html, body {
 }
 
 /* =========================================
-   4. TIPOGRAFÍA EDITORIAL, PLACA Y FECHA
+4. TIPOGRAFÍA EDITORIAL, PLACA Y FECHA
 ========================================= */
 .story-stack {
   display: flex;
@@ -732,7 +744,7 @@ html, body {
 }
 
 /* =========================================
-   5. BOTONES, ALIAS Y MEDALLÓN
+5. BOTONES, ALIAS Y MEDALLÓN
 ========================================= */
 .burgundy-ornament-line {
   width: 120px;
@@ -842,7 +854,7 @@ html, body {
 }
 
 .mask-render.tiny {
-  width: 66px;
+  width: 74px;
   margin-bottom: 4px;
 }
 
@@ -875,7 +887,7 @@ html, body {
 }
 
 /* =========================================
-   6. CIERRE HEXAGONAL Y ANIMACIONES
+6. CIERRE HEXAGONAL Y ANIMACIONES
 ========================================= */
 .closing-top-left {
   display: flex;
@@ -886,7 +898,7 @@ html, body {
 }
 
 .shoes-render.mini {
-  width: 48px;
+  width: 56px;
 }
 
 .mini-title {
@@ -919,7 +931,7 @@ html, body {
 }
 
 .mask-render.small {
-  width: 82px;
+  width: 92px;
   margin: 0 auto 6px;
 }
 
@@ -940,7 +952,7 @@ html, body {
 }
 
 /* =========================================
-   7. MODAL RSVP DETALLADO Y EXTRAS
+7. MODAL RSVP DETALLADO Y EXTRAS
 ========================================= */
 .extra-pills-row {
   display: flex;
@@ -1053,4 +1065,105 @@ html, body {
   font-weight: 600;
   color: var(--burgundy);
   min-height: 18px;
+}
+
+/* =========================================
+8. BLOQUEO DE VISTA PREVIA (CANDADO WHATSAPP)
+========================================= */
+.demo-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 25%, rgba(92, 8, 22, 0.88) 0%, rgba(20, 1, 5, 0.95) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lockFadeIn 0.55s ease forwards;
+}
+
+@keyframes lockFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.demo-lock-card {
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #F7EEDB 100%);
+  border: 2px solid var(--gold-mid);
+  outline: 1px solid #E5C158;
+  outline-offset: -7px;
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85);
+}
+
+.demo-lock-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(122, 12, 30, 0.1);
+  border: 1px solid var(--gold-mid);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+
+.demo-lock-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.35rem;
+  color: var(--burgundy);
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.demo-lock-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.demo-lock-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #1E9E52 0%, #127339 100%);
+  border: 1.5px solid #F7E199;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(18, 115, 57, 0.35);
+  cursor: pointer;
+}
+
+.demo-lock-replay {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--burgundy);
+  text-decoration: underline;
+  cursor: pointer;
 }

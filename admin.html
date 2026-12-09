@@ -66,9 +66,19 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
     }
     .btn.full { width: 100%; }
     .btn.outline { background: #FFF; color: var(--burgundy); border-color: var(--burgundy); }
+    .btn.wa {
+      background: linear-gradient(135deg, #1E9E52 0%, #127339 100%);
+      border-color: #F7E199;
+      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
     .error-msg { margin-top: 12px; font-size: 0.78rem; color: var(--no-ink); min-height: 18px; }
 
     .dashboard { display: none; }
@@ -135,7 +145,6 @@
     .badge.no { background: var(--no-bg); color: var(--no-ink); }
     .btn-del { background: none; border: 1px solid #E5B8B8; color: var(--no-ink); padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
 
-    /* Tarjetas QR */
     .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .qr-card {
       background: var(--card);
@@ -158,6 +167,18 @@
   </style>
 </head>
 <body>
+
+  <!-- VISTA DE BLOQUEO CUANDO modoMuestra = true -->
+  <section class="login-wrapper" id="admin-lock-view" style="display: none;">
+    <div class="login-card">
+      <span class="brand-tag">Umbral Invitaciones · Muestra</span>
+      <h1 class="serif-title">Panel Bloqueado</h1>
+      <p style="font-size: 0.85rem; line-height: 1.55; color: var(--muted); margin-bottom: 20px;">
+        El panel de invitados, exportación a Excel, ranking en vivo y códigos QR se activan una vez confirmada la invitación por WhatsApp.
+      </p>
+      <a id="admin-lock-wa" href="#" target="_blank" rel="noopener" class="btn wa full">Confirmar y Activar por WhatsApp</a>
+    </div>
+  </section>
 
   <section class="login-wrapper" id="login-view">
     <div class="login-card">
@@ -194,7 +215,6 @@
         <button type="button" class="tab-btn" data-tab="trivia-section">Ranking Trivia</button>
       </div>
 
-      <!-- SECCIÓN 1: INVITADOS -->
       <section id="guests-section">
         <div class="kpi-grid">
           <div class="kpi-card"><span>Personas Confirmadas</span><strong id="kpi-personas">0</strong></div>
@@ -239,7 +259,6 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 2: CÓDIGOS QR -->
       <section id="qr-section" hidden>
         <div class="toolbar no-print">
           <span>Descargá los códigos QR en alta resolución o imprimí esta hoja para las mesas del salón.</span>
@@ -265,7 +284,6 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 3: RANKING TRIVIA -->
       <section id="trivia-section" hidden>
         <div class="table-wrap">
           <table>
@@ -297,6 +315,7 @@
       eliminarPuntajeTrivia
     } from "./js/firebase.js";
 
+    const adminLockView = document.getElementById("admin-lock-view");
     const loginView = document.getElementById("login-view");
     const dashboardView = document.getElementById("dashboard-view");
     const loginForm = document.getElementById("login-form");
@@ -304,10 +323,19 @@
     const tbody = document.getElementById("guests-tbody");
     const triviaTbody = document.getElementById("trivia-tbody");
 
+    // Bloqueo si está en modo muestra
+    if (CONFIG_EVENTO.modoMuestra === true) {
+      loginView.style.display = "none";
+      dashboardView.style.display = "none";
+      adminLockView.style.display = "flex";
+      const tel = String(CONFIG_EVENTO.whatsappVentas || "5493794860604").replace(/\D/g, "");
+      const msg = encodeURIComponent(`¡Hola! Quiero confirmar y activar el panel de invitados de "${CONFIG_EVENTO.tituloPrincipal || "Mis 15 Años"} — ${CONFIG_EVENTO.nombreQuinceanera || "Sofía"}".`);
+      document.getElementById("admin-lock-wa").href = `https://wa.me/${tel}?text=${msg}`;
+    }
+
     document.getElementById("event-header-title").textContent =
       `${CONFIG_EVENTO.tituloPrincipal} — ${CONFIG_EVENTO.nombreQuinceanera}`;
 
-    // Pestañas
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -318,7 +346,6 @@
       });
     });
 
-    // Generador de QR estilizado en Canvas
     function dibujarQR(canvasId, text) {
       const canvas = document.getElementById(canvasId);
       const ctx = canvas.getContext("2d");
@@ -374,21 +401,24 @@
     let unsubGuests = null;
     let unsubTrivia = null;
 
-    observarSesionAdmin((user) => {
-      if (user) {
-        loginView.style.display = "none";
-        dashboardView.classList.add("active");
-        iniciarEscuchas();
-      } else {
-        if (unsubGuests) unsubGuests();
-        if (unsubTrivia) unsubTrivia();
-        dashboardView.classList.remove("active");
-        loginView.style.display = "flex";
-      }
-    });
+    if (CONFIG_EVENTO.modoMuestra !== true) {
+      observarSesionAdmin((user) => {
+        if (user) {
+          loginView.style.display = "none";
+          dashboardView.classList.add("active");
+          iniciarEscuchas();
+        } else {
+          if (unsubGuests) unsubGuests();
+          if (unsubTrivia) unsubTrivia();
+          dashboardView.classList.remove("active");
+          loginView.style.display = "flex";
+        }
+      });
+    }
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (CONFIG_EVENTO.modoMuestra === true) return;
       const btn = document.getElementById("login-btn");
       loginError.textContent = "";
       btn.disabled = true;

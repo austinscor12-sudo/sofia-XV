@@ -1,4 +1,13 @@
 export const CONFIG_EVENTO = {
+  // =========================================================
+  // CONTROL DE MUESTRA / ACTIVACIÓN DEL CLIENTE
+  // true  = Muestra el video del sobre y bloquea el resto hasta confirmar por WhatsApp
+  // false = Invitación y panel 100% activos (cliente confirmado)
+  // =========================================================
+  modoMuestra: true,
+  whatsappVentas: "5493794860604",
+  mensajeWhatsappConfirmacion: "",
+
   eventoId: "sofia-15",
   tituloPrincipal: "Mis 15 Años",
   numeroEdad: "15",
