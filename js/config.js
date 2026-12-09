@@ -64,4 +64,6 @@ export const CONFIG_EVENTO = {
     imgZapatos: "",
     imgFondoSobre: ""
   }
+
+  albumFotosUrl: "https://photos.app.goo.gl/jyKbqZdjGumvEaww5",
 };
