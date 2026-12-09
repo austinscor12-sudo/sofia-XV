@@ -3,7 +3,7 @@ import { registrarConfirmacion } from "./firebase.js";
 
 const DEFAULT_SVGS = {
   imgMascara: `<svg width="108" height="52" viewBox="0 0 200 95"><defs><linearGradient id="gMask" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C6214"/><stop offset="50%" stop-color="#F7E199"/><stop offset="100%" stop-color="#C69320"/></linearGradient></defs><path d="M76,24 L86,8 L100,18 L114,8 L124,24 Z" fill="url(#gMask)"/><path d="M22,42 C38,22 72,22 100,32 C128,22 162,22 178,42 C185,54 174,76 150,76 C128,76 112,62 100,62 C88,62 72,76 50,76 C26,76 15,54 22,42 Z" fill="url(#gMask)" stroke="#7A0C1E" stroke-width="2.5"/><ellipse cx="64" cy="49" rx="19" ry="9" transform="rotate(-8 64 49)" fill="#FAF7F2"/><ellipse cx="136" cy="49" rx="19" ry="9" transform="rotate(8 136 49)" fill="#FAF7F2"/><circle cx="100" cy="24" r="4" fill="#9E1328"/></svg>`,
-  imgQuinceanera: `<svg width="168" height="200" viewBox="0 0 180 220"><circle cx="90" cy="34" r="11" fill="#E6C2AD"/><path d="M78,44 Q90,78 102,44 Q108,82 90,94 Q72,82 78,44 Z" fill="#2A1512"/><path d="M74,64 L106,64 L100,92 L80,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/><path d="M80,92 C50,124 24,174 20,208 C65,218 115,218 160,208 C156,174 130,124 100,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="2"/><polygon points="90,96 74,88 78,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><polygon points="90,96 106,88 102,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><path d="M84,106 L74,142 M96,106 L106,142" stroke="#9E1328" stroke-width="4" stroke-linecap="round"/></svg>`,
+  imgQuinceanera: `<svg width="155" height="185" viewBox="0 0 180 220"><circle cx="90" cy="34" r="11" fill="#E6C2AD"/><path d="M78,44 Q90,78 102,44 Q108,82 90,94 Q72,82 78,44 Z" fill="#2A1512"/><path d="M74,64 L106,64 L100,92 L80,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/><path d="M80,92 C50,124 24,174 20,208 C65,218 115,218 160,208 C156,174 130,124 100,92 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="2"/><polygon points="90,96 74,88 78,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><polygon points="90,96 106,88 102,106" fill="#9E1328" stroke="#D4AF37" stroke-width="1"/><path d="M84,106 L74,142 M96,106 L106,142" stroke="#9E1328" stroke-width="4" stroke-linecap="round"/></svg>`,
   imgZapatos: `<svg width="82" height="58" viewBox="0 0 100 70"><ellipse cx="50" cy="56" rx="44" ry="11" fill="rgba(196,85,108,0.28)"/><path d="M18,48 L36,48 L48,26 L56,28 L42,54 L18,54 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.5"/><path d="M54,28 L54,54 L58,54 L58,32 Z" fill="#8C6214"/></svg>`,
   butterfly: `<svg viewBox="0 0 40 40"><path d="M20,20 C8,4 2,14 14,22 C4,26 10,36 20,24 C30,36 36,26 26,22 C38,14 32,4 20,20 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.2"/></svg>`,
   floral: `<svg viewBox="0 0 130 130"><path d="M12,92 Q34,50 86,18" stroke="#C69320" stroke-width="2.5" fill="none"/><ellipse cx="48" cy="48" rx="14" ry="6" transform="rotate(-35 48 48)" fill="#D4AF37"/><ellipse cx="74" cy="30" rx="13" ry="6" transform="rotate(-22 74 30)" fill="#E5C158"/><circle cx="32" cy="34" r="21" fill="#6B0F1A"/><circle cx="32" cy="34" r="13" fill="#9E1328"/><circle cx="60" cy="20" r="14" fill="#7A0C1E"/><circle cx="18" cy="62" r="13" fill="#7A0C1E"/></svg>`
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     vidSection.hidden = false;
   }
 
-  // 3. Partículas de polvo dorado flotando (ambientación cinematográfica)
+  // 3. Partículas de polvo dorado flotando
   iniciarParticulasDoradas();
 
   // 4. Sobre de apertura + Música
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 5. Director Cinematográfico según vas bajando (controla escenario fijo y escenas)
+  // 5. Director Cinematográfico (evita cualquier superposición con botones o contador)
   function iniciarDirectorCinematografico() {
     const topMask = document.getElementById("stage-top-mask");
     const bottomGirl = document.getElementById("stage-bottom-girl");
@@ -97,7 +97,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const roseBR = document.getElementById("rose-br");
     const wcBottom = document.getElementById("wc-bottom");
 
-    function actualizarEscenario(stageMode) {
+    // Marcar automáticamente escenas con botones o contador para ocultar la figura inferior
+    document.querySelectorAll(".cinema-scene").forEach((scene) => {
+      const hasInteractiveOrCountdown = scene.querySelector(".countdown-row, .btn-burgundy, .medallion-stage, video");
+      if (hasInteractiveOrCountdown && scene.dataset.stage === "story") {
+        scene.classList.add("compact-pad");
+      }
+    });
+
+    function actualizarEscenario(scene) {
+      const stageMode = scene.dataset.stage;
+      const isCompact = scene.classList.contains("compact-pad");
+
       if (stageMode === "hero") {
         topMask.classList.remove("visible");
         bottomGirl.classList.remove("visible");
@@ -107,7 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
         wcBottom.classList.remove("visible");
       } else if (stageMode === "story") {
         topMask.classList.add("visible");
-        bottomGirl.classList.add("visible");
+        // Mostrar la quinceañera abajo solo en escenas de texto puro (Frase, Padres, Mensaje)
+        bottomGirl.classList.toggle("visible", !isCompact);
         roseTR.classList.remove("visible");
         roseBL.classList.add("visible");
         roseBR.classList.remove("hidden");
@@ -135,16 +147,15 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.isIntersecting) {
           const scene = entry.target;
           scene.classList.add("is-active");
-          actualizarEscenario(scene.dataset.stage);
+          actualizarEscenario(scene);
           escribirLineasDeEscena(scene);
         }
       });
-    }, { threshold: 0.48 });
+    }, { threshold: 0.45 });
 
     scenes.forEach((s) => observer.observe(s));
   }
 
-  // Escritura secuencial línea por línea dentro de cada escena
   async function escribirLineasDeEscena(scene) {
     if (scene.dataset.typedScene) return;
     scene.dataset.typedScene = "1";
