@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wcBottom.classList.remove("visible");
       } else if (stageMode === "medallion") {
         topMask.classList.remove("visible");
-        bottomGirl.classList.add("visible");
+        bottomGirl.classList.remove("visible");
         roseTR.classList.remove("visible");
         roseBL.classList.add("visible");
         roseBR.classList.remove("hidden");
