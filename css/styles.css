@@ -6,7 +6,7 @@
   --gold-dark: #8C6214;
   --gold-mid: #C69320;
   --gold-light: #F7E199;
-  --ink: #2B1418;
+  --ink: #231013;
   --gold-foil: linear-gradient(135deg, #8C6214 0%, #F5DC89 45%, #C69320 75%, #FFF2B8 100%);
 }
 
@@ -20,10 +20,11 @@
 html, body {
   width: 100%;
   min-height: 100dvh;
-  background: #1F0308;
+  background: #1B0206;
   color: var(--ink);
   font-family: 'Cormorant Garamond', Georgia, serif;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body.locked {
@@ -32,7 +33,7 @@ body.locked {
 }
 
 /* =========================================
-   1. SOBRE DE TERCIOPELO BORGOÑA (00:00 - 00:02)
+   0. SOBRE DE TERCIOPELO BORGOÑA
 ========================================= */
 #envelope-overlay {
   position: fixed;
@@ -43,8 +44,8 @@ body.locked {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: radial-gradient(circle at 50% 35%, #8E1226 0%, #3E040D 100%);
-  transition: opacity 0.85s ease, visibility 0.85s ease;
+  background: radial-gradient(circle at 50% 35%, #8E1226 0%, #38030B 100%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 
 #envelope-overlay.opened {
@@ -86,7 +87,6 @@ body.locked {
   overflow: hidden;
 }
 
-/* Pliegues laterales dorados del sobre */
 .envelope-body::before {
   content: "";
   position: absolute;
@@ -118,18 +118,18 @@ body.locked {
 
 .envelope-gold-burst {
   position: absolute;
-  inset: -20px;
-  background: radial-gradient(circle, rgba(255, 243, 184, 0.95) 0%, rgba(212, 175, 55, 0.4) 45%, transparent 72%);
+  inset: -30px;
+  background: radial-gradient(circle, rgba(255, 245, 190, 0.98) 0%, rgba(212, 175, 55, 0.45) 45%, transparent 72%);
   opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 0.6s ease, transform 0.7s ease;
+  transform: scale(0.35);
+  transition: opacity 0.6s ease, transform 0.75s ease;
   pointer-events: none;
   z-index: 2;
 }
 
 .envelope-wrapper.opening .envelope-gold-burst {
   opacity: 1;
-  transform: scale(1.35);
+  transform: scale(1.45);
 }
 
 .ribbon-seal {
@@ -194,39 +194,144 @@ body.locked {
 }
 
 /* =========================================
-   2. LIENZO PAPEL ACUARELA (480px móvil)
+   1. VIEWPORT CINEMATOGRÁFICO Y ESCENARIO FIJO
 ========================================= */
-.invitation-shell {
+.cinema-viewport {
   position: relative;
   max-width: 480px;
   margin: 0 auto;
   background-color: var(--bg-paper);
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(198, 147, 32, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(158, 19, 40, 0.06) 0%, transparent 45%);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 65px rgba(0, 0, 0, 0.75);
+}
+
+#gold-particles {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(480px, 100vw);
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.persistent-stage {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(480px, 100vw);
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 5;
   overflow: hidden;
 }
 
 .watercolor-top-right {
   position: absolute;
-  top: -30px;
-  right: -30px;
+  top: -25px;
+  right: -25px;
   width: 240px;
-  height: 170px;
-  background: radial-gradient(ellipse at center, rgba(196, 85, 108, 0.28) 0%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
+  height: 165px;
+  background: radial-gradient(ellipse at center, rgba(196, 85, 108, 0.3) 0%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
   filter: blur(8px);
-  pointer-events: none;
-  z-index: 1;
 }
 
-.music-btn {
+.watercolor-bottom-center {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 270px;
+  height: 130px;
+  background: radial-gradient(ellipse at center, rgba(196, 85, 108, 0.32) 0%, transparent 72%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.watercolor-bottom-center.visible {
+  opacity: 1;
+}
+
+/* Ramilletes en las 4 esquinas con destellos parpadeantes */
+.corner-bouquet {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  transition: opacity 0.6s ease, transform 0.7s ease;
+}
+
+.corner-bouquet .floral-art {
+  width: 100%;
+  height: 100%;
+}
+
+.corner-bouquet.top-left { top: -14px; left: -14px; }
+.corner-bouquet.top-right { top: -14px; right: -14px; transform: scaleX(-1); opacity: 0; }
+.corner-bouquet.bottom-left { bottom: -14px; left: -14px; transform: rotate(-90deg); opacity: 0; }
+.corner-bouquet.bottom-right { bottom: -14px; right: -14px; transform: rotate(180deg); }
+
+.corner-bouquet.visible { opacity: 1; }
+.corner-bouquet.hidden { opacity: 0; }
+
+/* Destellos blancos de 4 puntas (✦) igual al video */
+.sparkle-star {
+  position: absolute;
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  text-shadow: 0 0 8px #FFF, 0 0 14px #F7E199;
+  animation: starBlink 2.2s ease-in-out infinite;
+}
+.sparkle-star.s1 { top: 28px; left: 32px; animation-delay: 0s; }
+.sparkle-star.s2 { top: 64px; left: 54px; font-size: 1.1rem; animation-delay: 1.1s; }
+
+/* Antifaz fijo arriba al centro (Escenas 2-7) */
+.stage-top-mask {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translate(-50%, -25px) scale(0.92);
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  z-index: 6;
+}
+
+.stage-top-mask.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Quinceañera fija abajo al centro (Escenas 2-8) */
+.stage-bottom-girl {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  z-index: 6;
+}
+
+.stage-bottom-girl.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.stage-bottom-girl img {
+  max-width: 170px;
+  max-height: 195px;
+  object-fit: contain;
+}
+
+/* Botón música */
+.floating-ctrl {
   position: fixed;
   bottom: 18px;
   right: 18px;
   z-index: 800;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1.5px solid var(--gold-light);
   background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
@@ -241,41 +346,58 @@ body.locked {
 .music-btn.visible { display: flex; }
 .music-btn.playing svg { animation: spinSlow 6s linear infinite; }
 
-.gold-foil-text {
-  background: var(--gold-foil);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gold-outline-script {
-  font-family: 'Great Vibes', cursive;
-  color: #D4AF37;
-  text-shadow: 0 1px 0 #7A520D, 0 2px 6px rgba(122, 12, 30, 0.16);
-}
-
 /* =========================================
-   3. SECCIONES Y PORTADA
+   2. ESCENAS DE PANTALLA COMPLETA (SCROLL)
 ========================================= */
-.section {
+.cinema-scene {
   position: relative;
-  z-index: 2;
-  padding: 40px 22px;
+  z-index: 8;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
   text-align: center;
 }
 
-.hero-section {
-  min-height: 94dvh;
-  display: flex;
-  align-items: center;
-  padding: 24px 16px;
+.scene-inner {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.cinema-scene.is-active .scene-inner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Deja espacio libre arriba (antifaz) y abajo (quinceañera) */
+.center-stage-pad {
+  padding-top: 96px;
+  padding-bottom: 175px;
+}
+
+.medallion-stage-pad {
+  padding-top: 26px;
+  padding-bottom: 175px;
+}
+
+.finale-stage-pad {
+  padding-top: 10px;
+  padding-bottom: 40px;
+}
+
+/* =========================================
+   3. PORTADA (ESCENA 1)
+========================================= */
 .double-rect-frame {
   position: relative;
   width: 100%;
-  padding: 34px 16px 16px;
+  padding: 32px 16px 14px;
   border: 1.8px solid var(--gold-mid);
-  background: rgba(255, 253, 249, 0.55);
+  background: rgba(255, 253, 249, 0.45);
 }
 
 .double-rect-frame::before {
@@ -301,7 +423,7 @@ body.locked {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 6px 0;
+  margin: 4px 0;
 }
 
 .hero-mis, .hero-anos {
@@ -313,6 +435,12 @@ body.locked {
 .hero-anos {
   align-self: flex-end;
   margin-bottom: 10px;
+}
+
+.gold-foil-text {
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-15 {
@@ -328,55 +456,58 @@ body.locked {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-top: 8px;
-  min-height: 215px;
+  margin-top: 6px;
+  min-height: 225px;
 }
 
-.quinceanera-slot img {
-  max-width: 210px;
-  max-height: 230px;
+.hero-girl img {
+  max-width: 215px;
+  max-height: 240px;
   object-fit: contain;
 }
 
-.shoes-slot {
+.hero-shoes {
   position: absolute;
   right: 8px;
   bottom: 12px;
 }
 
-.shoes-slot img {
+.hero-shoes img {
   max-width: 92px;
 }
 
-/* =========================================
-   4. BLOQUES NARRATIVOS Y PLACA CALADA
-========================================= */
-.framed-story-section {
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(198, 147, 32, 0.22);
+.scroll-cue {
+  margin-top: 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  animation: pulseHint 2s infinite;
 }
 
-.story-texts {
+/* =========================================
+   4. TEXTOS NARRATIVOS Y PLACA CALADA
+========================================= */
+.story-stack {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin: 14px auto 20px;
-  max-width: 365px;
 }
 
 .editorial-italic {
   font-size: 1.32rem;
   font-weight: 600;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.52;
   color: var(--ink);
-  max-width: 370px;
+  max-width: 365px;
   margin: 0 auto;
 }
 
 .editorial-italic.bold {
   font-weight: 700;
-  font-size: 1.42rem;
+  font-size: 1.44rem;
   color: var(--burgundy-deep);
 }
 
@@ -385,49 +516,67 @@ body.locked {
   line-height: 1.35;
 }
 
+.gold-outline-script {
+  font-family: 'Great Vibes', cursive;
+  color: #D4AF37;
+  text-shadow: 0 1px 0 #7A520D, 0 2px 6px rgba(122, 12, 30, 0.16);
+}
+
 .parents-names {
-  font-size: 2.3rem;
-  line-height: 1.15;
-  margin: 10px 0 16px;
+  font-size: 2.35rem;
+  line-height: 1.12;
+  margin-bottom: 14px;
 }
 
 .parents-names .amp {
   font-size: 1.7rem;
 }
 
-/* Placa con esquinas caladas (igual al segundo 0:35 del video) */
-.notched-gold-plaque {
+.notched-plaque {
   position: relative;
-  margin: 22px auto 16px;
-  padding: 18px 22px;
-  max-width: 350px;
-  background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE0 100%);
-  border: 2.5px solid var(--gold-mid);
-  box-shadow: 0 8px 24px rgba(122, 12, 30, 0.1);
-}
-
-.notched-gold-plaque::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--gold-light);
-  pointer-events: none;
-}
-
-.honoree-name {
-  font-size: 2.65rem;
-  line-height: 1.15;
-  display: block;
-}
-
-.quinceanera-footer-slot {
-  margin-top: 14px;
+  margin: 22px auto 0;
+  padding: 20px 24px;
+  max-width: 345px;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
+.plaque-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 18px rgba(122, 12, 30, 0.12));
+}
+
+.honoree-name {
+  position: relative;
+  z-index: 2;
+  font-size: 2.65rem;
+  line-height: 1.12;
+}
+
+/* Animaciones escalonadas al entrar en escena */
+.reveal-up, .reveal-plaque {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.cinema-scene.is-active .reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cinema-scene.is-active .reveal-plaque {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0.45s;
+}
+
 /* =========================================
-   5. FECHA EN ARCO Y CUENTA REGRESIVA
+   5. FECHA, RECEPCIÓN Y REGALOS
 ========================================= */
 .script-burgundy-title {
   font-family: 'Great Vibes', cursive;
@@ -441,13 +590,13 @@ body.locked {
   font-family: 'Great Vibes', cursive;
   font-size: 2.35rem;
   color: var(--burgundy);
-  margin: 8px 0 14px;
+  margin: 6px 0 12px;
 }
 
 .month-arch {
   width: 260px;
-  height: 68px;
-  margin: 8px auto -12px;
+  height: 66px;
+  margin: 6px auto -12px;
   display: block;
 }
 
@@ -464,7 +613,7 @@ body.locked {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 6px 0 14px;
+  margin: 4px 0 12px;
 }
 
 .date-wing {
@@ -475,73 +624,65 @@ body.locked {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 1.8px;
-  color: var(--ink);
 }
 
 .gold-day-circle {
-  width: 92px;
-  height: 92px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   background: var(--gold-foil);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 3.2rem;
+  font-size: 3.1rem;
   color: #FFFDF8;
   text-shadow: 0 2px 6px rgba(122, 12, 30, 0.35);
   box-shadow: 0 10px 22px rgba(140, 98, 20, 0.28);
 }
 
 .time-text {
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   font-weight: 700;
   font-style: italic;
   color: var(--burgundy);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .countdown-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  max-width: 340px;
+  max-width: 330px;
   margin: 0 auto;
 }
 
 .cd-item {
-  background: rgba(255, 253, 249, 0.85);
+  background: rgba(255, 253, 249, 0.88);
   border: 1px solid var(--gold-mid);
   border-radius: 8px;
-  padding: 9px 4px;
+  padding: 8px 4px;
 }
 
 .cd-item strong {
   display: block;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   color: var(--burgundy);
   line-height: 1;
 }
 
 .cd-item span {
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--gold-dark);
 }
 
-/* =========================================
-   6. RECEPCIÓN Y REGALOS
-========================================= */
-.info-block {
-  padding: 20px 12px 28px;
-}
-
 .burgundy-ornament-line {
   width: 210px;
   height: 2px;
-  margin: 6px auto 20px;
+  margin: 6px auto 18px;
   background: linear-gradient(90deg, transparent, var(--burgundy), transparent);
   position: relative;
 }
@@ -560,7 +701,6 @@ body.locked {
 
 .address-sub {
   font-size: 1.08rem;
-  color: var(--ink);
   margin: 4px 0 16px;
 }
 
@@ -584,19 +724,17 @@ body.locked {
 }
 
 .btn-burgundy.outline {
-  background: transparent;
+  background: rgba(255, 253, 249, 0.85);
   color: var(--burgundy);
 }
 
-.btn-burgundy.full {
-  width: 100%;
-}
+.btn-burgundy.full { width: 100%; }
 
 .alias-drawer {
   display: none;
   max-width: 310px;
-  margin: 14px auto 0;
-  padding: 14px;
+  margin: 12px auto 0;
+  padding: 12px;
   background: #F6EDE0;
   border: 1px dashed var(--gold-dark);
   border-radius: 10px;
@@ -620,13 +758,13 @@ body.locked {
 }
 
 /* =========================================
-   7. MEDALLÓN CIRCULAR DOBLE + MARIPOSAS (01:07)
+   6. MEDALLÓN CIRCULAR DOBLE + MARIPOSAS
 ========================================= */
 .medallion-stage {
   position: relative;
-  width: min(335px, 88vw);
-  height: min(335px, 88vw);
-  margin: 0 auto 18px;
+  width: min(330px, 86vw);
+  height: min(330px, 86vw);
+  margin: 0 auto 14px;
 }
 
 .double-gold-circle {
@@ -636,11 +774,11 @@ body.locked {
   border-radius: 50%;
   border: 2.5px solid var(--gold-mid);
   background: radial-gradient(circle, #FFFDF9 58%, #F7EFE0 100%);
-  box-shadow: 0 12px 32px rgba(122, 12, 30, 0.12);
+  box-shadow: 0 12px 32px rgba(122, 12, 30, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: 30px;
 }
 
 .double-gold-circle::before {
@@ -657,7 +795,7 @@ body.locked {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  animation: popIn 0.4s ease;
+  animation: popIn 0.45s ease;
 }
 
 .medallion-slide.active { display: flex; }
@@ -666,14 +804,13 @@ body.locked {
   font-family: 'Great Vibes', cursive;
   font-size: 2.15rem;
   color: var(--gold-mid);
-  text-shadow: 0 1px 1px rgba(74, 5, 16, 0.15);
 }
 
 .medallion-controls {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .dot {
@@ -691,23 +828,20 @@ body.locked {
 }
 
 /* =========================================
-   8. CIERRE DOBLE HEXÁGONO DORADO (01:30)
+   7. CIERRE DOBLE HEXÁGONO DORADO
 ========================================= */
-.closing-section {
-  padding: 28px 16px 70px;
-}
-
 .closing-top-left {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  text-align: left;
+  margin-bottom: 10px;
 }
+
+.shoes-render.mini img { max-width: 68px; }
 
 .mini-title {
   font-family: 'Great Vibes', cursive;
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   color: var(--burgundy);
 }
 
@@ -739,38 +873,25 @@ body.locked {
   margin-top: 8px;
 }
 
-/* =========================================
-   9. ADORNOS Y MODAL RSVP
-========================================= */
+/* Mariposas y Modal */
 .butterfly {
   position: absolute;
   width: 34px;
   height: 34px;
-  z-index: 4;
+  z-index: 9;
   animation: flapWing 0.45s ease-in-out infinite alternate;
 }
 
-.butterfly.left { top: 44%; left: 10px; }
-.butterfly.right { top: 46%; right: 10px; }
-.butterfly.medallion-left { top: 46%; left: -12px; }
-.butterfly.medallion-right { top: 46%; right: -12px; }
-
-.floral-corner {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  pointer-events: none;
-  z-index: 3;
-}
-.floral-corner.top-left { top: -14px; left: -14px; }
-.floral-corner.bottom-right { bottom: -14px; right: -14px; transform: rotate(180deg); }
-.floral-corner.bottom-left { bottom: -10px; left: -10px; transform: rotate(270deg); }
+.hero-b-left { top: 44%; left: 10px; }
+.hero-b-right { top: 46%; right: 10px; }
+.medallion-left { top: 46%; left: -12px; }
+.medallion-right { top: 46%; right: -12px; }
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  background: rgba(31, 3, 8, 0.8);
+  background: rgba(27, 2, 6, 0.82);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -837,8 +958,12 @@ body.locked {
   50% { transform: translateY(-6px); }
 }
 @keyframes pulseHint {
-  0%, 100% { opacity: 0.55; }
+  0%, 100% { opacity: 0.5; }
   50% { opacity: 1; }
+}
+@keyframes starBlink {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
 }
 @keyframes flapWing {
   0% { transform: scaleX(1) rotate(-6deg); }
