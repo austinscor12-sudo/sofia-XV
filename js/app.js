@@ -11,18 +11,32 @@ const DEFAULT_SVGS = {
 document.addEventListener("DOMContentLoaded", () => {
   const media = CONFIG_EVENTO.media || {};
 
-  // 1. Sobre de apertura + Música
+  // 1. Sobre en video + Música
   const audio = document.getElementById("bg-music");
   const musicBtn = document.getElementById("music-toggle");
   if (audio && media.musicaFondo) audio.src = media.musicaFondo;
 
   const envelopeTrigger = document.getElementById("envelope-trigger");
   const envelopeOverlay = document.getElementById("envelope-overlay");
+  const envelopeVideo = document.getElementById("envelope-video");
   let directorIniciado = false;
+  let abriendo = false;
+  let terminado = false;
+
+  function terminarApertura() {
+    if (terminado) return;
+    terminado = true;
+    envelopeOverlay?.classList.add("is-flashing");
+    envelopeOverlay?.classList.add("opened");
+    if (!directorIniciado) {
+      directorIniciado = true;
+      iniciarDirectorCinematografico();
+    }
+  }
 
   function abrirInvitacion() {
-    if (!envelopeTrigger || envelopeTrigger.classList.contains("opening")) return;
-    envelopeTrigger.classList.add("opening");
+    if (abriendo) return;
+    abriendo = true;
     envelopeOverlay?.classList.add("is-opening");
 
     if (audio && media.musicaFondo && musicBtn) {
@@ -31,13 +45,36 @@ document.addEventListener("DOMContentLoaded", () => {
         .catch(() => musicBtn.classList.add("visible"));
     }
 
-    setTimeout(() => {
-      envelopeOverlay?.classList.add("opened");
-      if (!directorIniciado) {
-        directorIniciado = true;
-        iniciarDirectorCinematografico();
+    // Si no hay video o falla, hace el destello y sigue igual
+    const sinVideo = () => {
+      envelopeOverlay?.classList.add("is-flashing");
+      setTimeout(terminarApertura, 900);
+    };
+
+    if (!envelopeVideo) {
+      sinVideo();
+      return;
+    }
+
+    // Destello dorado justo antes de que termine el video
+    envelopeVideo.addEventListener("timeupdate", () => {
+      const d = envelopeVideo.duration;
+      if (d && d - envelopeVideo.currentTime < 0.7) {
+        envelopeOverlay?.classList.add("is-flashing");
       }
-    }, 1500);
+    });
+
+    envelopeVideo.addEventListener("ended", () => setTimeout(terminarApertura, 450), { once: true });
+    envelopeVideo.addEventListener("error", sinVideo, { once: true });
+
+    const intento = envelopeVideo.play();
+    if (intento && typeof intento.catch === "function") {
+      intento.catch(sinVideo);
+    }
+
+    // Seguro por si el evento "ended" no llega
+    const duracionMs = ((envelopeVideo.duration && isFinite(envelopeVideo.duration)) ? envelopeVideo.duration : 10) * 1000;
+    setTimeout(terminarApertura, duracionMs + 2500);
   }
 
   envelopeTrigger?.addEventListener("click", abrirInvitacion);
@@ -100,11 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const gownIcon = document.querySelector(".icon-burgundy-gown");
   if (gownIcon) gownIcon.innerHTML = `<svg width="46" height="48" viewBox="0 0 64 64"><path d="M26 12 L38 12 L36 26 L52 54 L12 54 L28 26 Z" fill="#7A0C1E" stroke="#D4AF37" stroke-width="1.5"/></svg>`;
-
-  const envBackdrop = document.getElementById("envelope-backdrop");
-  if (envBackdrop && media.imgFondoSobre) {
-    envBackdrop.style.backgroundImage = `url('${media.imgFondoSobre}')`;
-  }
 
   const vidSection = document.getElementById("optional-video-section");
   if (media.videoDestacado && vidSection) {
