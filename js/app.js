@@ -1,5 +1,4 @@
 import { CONFIG_EVENTO } from "./config.js";
-import { registrarConfirmacion } from "./firebase.js";
 
 const DEFAULT_SVGS = {
   imgMascara: `<svg width="106" height="50" viewBox="0 0 200 95"><defs><linearGradient id="gMask" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C6214"/><stop offset="50%" stop-color="#F7E199"/><stop offset="100%" stop-color="#C69320"/></linearGradient></defs><path d="M76,24 L86,8 L100,18 L114,8 L124,24 Z" fill="url(#gMask)"/><path d="M22,42 C38,22 72,22 100,32 C128,22 162,22 178,42 C185,54 174,76 150,76 C128,76 112,62 100,62 C88,62 72,76 50,76 C26,76 15,54 22,42 Z" fill="url(#gMask)" stroke="#7A0C1E" stroke-width="2.5"/><ellipse cx="64" cy="49" rx="19" ry="9" transform="rotate(-8 64 49)" fill="#FAF7F2"/><ellipse cx="136" cy="49" rx="19" ry="9" transform="rotate(8 136 49)" fill="#FAF7F2"/><circle cx="100" cy="24" r="4" fill="#9E1328"/></svg>`,
@@ -12,7 +11,7 @@ const DEFAULT_SVGS = {
 document.addEventListener("DOMContentLoaded", () => {
   const media = CONFIG_EVENTO.media || {};
 
-  // 1. Sobre de apertura + Música (registrado primero para respuesta inmediata)
+  // 1. Sobre de apertura + Música
   const audio = document.getElementById("bg-music");
   const musicBtn = document.getElementById("music-toggle");
   if (audio && media.musicaFondo) audio.src = media.musicaFondo;
@@ -117,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Partículas de polvo dorado
   iniciarParticulasDoradas();
 
-  // 5. Director Cinematográfico (Auto-Play estilo video + control manual fluido)
+  // 5. Director Cinematográfico
   let activeIndex = 0;
   const slides = document.querySelectorAll(".medallion-slide");
   const dots = document.querySelectorAll(".dot");
@@ -248,9 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          activarEscena(entry.target);
-        }
+        if (entry.isIntersecting) activarEscena(entry.target);
       });
     }, { root: viewport, threshold: 0.55 });
 
@@ -395,6 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     try {
+      const { registrarConfirmacion } = await import("./firebase.js");
       await registrarConfirmacion(CONFIG_EVENTO.eventoId, payload);
       if (feedback) feedback.textContent = "¡Confirmación registrada con éxito!";
       setTimeout(() => {
