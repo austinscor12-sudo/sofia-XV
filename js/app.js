@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function abrirInvitacion() {
     if (!envelopeTrigger || envelopeTrigger.classList.contains("opening")) return;
     envelopeTrigger.classList.add("opening");
+    envelopeOverlay?.classList.add("is-opening");
 
     if (audio && media.musicaFondo && musicBtn) {
       audio.play()
@@ -36,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         directorIniciado = true;
         iniciarDirectorCinematografico();
       }
-    }, 750);
+    }, 1500);
   }
 
   envelopeTrigger?.addEventListener("click", abrirInvitacion);
