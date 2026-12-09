@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   envelopeTrigger?.addEventListener("click", abrirInvitacion);
+  envelopeOverlay?.addEventListener("click", abrirInvitacion);
   envelopeTrigger?.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") abrirInvitacion();
   });
