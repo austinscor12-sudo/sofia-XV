@@ -1,0 +1,853 @@
+:root {
+  --bg-paper: #FAF7F2;
+  --burgundy-deep: #4A0510;
+  --burgundy: #7A0C1E;
+  --burgundy-bright: #9E1328;
+  --gold-dark: #8C6214;
+  --gold-mid: #C69320;
+  --gold-light: #F7E199;
+  --ink: #2B1418;
+  --gold-foil: linear-gradient(135deg, #8C6214 0%, #F5DC89 45%, #C69320 75%, #FFF2B8 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100dvh;
+  background: #1F0308;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* =========================================
+   1. SOBRE DE TERCIOPELO BORGOÑA (00:00 - 00:02)
+========================================= */
+#envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, #8E1226 0%, #3E040D 100%);
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+#envelope-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(350px, 90vw);
+  height: 245px;
+  cursor: pointer;
+  perspective: 1100px;
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(165deg, #FFFDF9 0%, #F2E8D8 100%);
+  border: 2px solid var(--gold-mid);
+  border-radius: 8px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(198, 147, 32, 0.25);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 26px;
+  overflow: hidden;
+}
+
+/* Pliegues laterales dorados del sobre */
+.envelope-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(34deg, rgba(198, 147, 32, 0.2) 49.3%, transparent 50%),
+    linear-gradient(-34deg, rgba(198, 147, 32, 0.2) 49.3%, transparent 50%);
+  pointer-events: none;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(180deg, #FBF5EA 0%, #E7D5B8 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top: 2px solid var(--gold-light);
+  transform-origin: top center;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.envelope-wrapper.opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-gold-burst {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255, 243, 184, 0.95) 0%, rgba(212, 175, 55, 0.4) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.6s ease, transform 0.7s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.envelope-wrapper.opening .envelope-gold-burst {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+.ribbon-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.ribbon-band {
+  position: absolute;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(90deg, #4A0510, #9E1328, #4A0510);
+  border-top: 1.5px solid var(--gold-light);
+  border-bottom: 1.5px solid var(--gold-light);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.seal-brooch {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+  border: 2px solid #FFF9E2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-wrapper.opening .ribbon-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.envelope-title {
+  position: relative;
+  z-index: 4;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  filter: drop-shadow(0 1px 2px rgba(74, 5, 16, 0.45));
+}
+
+.tap-hint {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  animation: pulseHint 1.8s infinite;
+}
+
+/* =========================================
+   2. LIENZO PAPEL ACUARELA (480px móvil)
+========================================= */
+.invitation-shell {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(198, 147, 32, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(158, 19, 40, 0.06) 0%, transparent 45%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.watercolor-top-right {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 240px;
+  height: 170px;
+  background: radial-gradient(ellipse at center, rgba(196, 85, 108, 0.28) 0%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 800;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+  color: var(--gold-light);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.music-btn.visible { display: flex; }
+.music-btn.playing svg { animation: spinSlow 6s linear infinite; }
+
+.gold-foil-text {
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-outline-script {
+  font-family: 'Great Vibes', cursive;
+  color: #D4AF37;
+  text-shadow: 0 1px 0 #7A520D, 0 2px 6px rgba(122, 12, 30, 0.16);
+}
+
+/* =========================================
+   3. SECCIONES Y PORTADA
+========================================= */
+.section {
+  position: relative;
+  z-index: 2;
+  padding: 40px 22px;
+  text-align: center;
+}
+
+.hero-section {
+  min-height: 94dvh;
+  display: flex;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.double-rect-frame {
+  position: relative;
+  width: 100%;
+  padding: 34px 16px 16px;
+  border: 1.8px solid var(--gold-mid);
+  background: rgba(255, 253, 249, 0.55);
+}
+
+.double-rect-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px -5px -5px 7px;
+  border: 1.3px solid var(--gold-light);
+  pointer-events: none;
+}
+
+.double-rect-frame.compact {
+  padding: 10px;
+}
+
+.double-rect-frame video {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+}
+
+.hero-title-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.hero-mis, .hero-anos {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.7rem;
+  color: var(--burgundy);
+}
+
+.hero-anos {
+  align-self: flex-end;
+  margin-bottom: 10px;
+}
+
+.hero-15 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 5.8rem;
+  line-height: 0.85;
+  filter: drop-shadow(0 3px 4px rgba(122, 12, 30, 0.25));
+}
+
+.hero-bottom-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 8px;
+  min-height: 215px;
+}
+
+.quinceanera-slot img {
+  max-width: 210px;
+  max-height: 230px;
+  object-fit: contain;
+}
+
+.shoes-slot {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+}
+
+.shoes-slot img {
+  max-width: 92px;
+}
+
+/* =========================================
+   4. BLOQUES NARRATIVOS Y PLACA CALADA
+========================================= */
+.framed-story-section {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(198, 147, 32, 0.22);
+}
+
+.story-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 14px auto 20px;
+  max-width: 365px;
+}
+
+.editorial-italic {
+  font-size: 1.32rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 370px;
+  margin: 0 auto;
+}
+
+.editorial-italic.bold {
+  font-weight: 700;
+  font-size: 1.42rem;
+  color: var(--burgundy-deep);
+}
+
+.editorial-italic.small-copy {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.parents-names {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin: 10px 0 16px;
+}
+
+.parents-names .amp {
+  font-size: 1.7rem;
+}
+
+/* Placa con esquinas caladas (igual al segundo 0:35 del video) */
+.notched-gold-plaque {
+  position: relative;
+  margin: 22px auto 16px;
+  padding: 18px 22px;
+  max-width: 350px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE0 100%);
+  border: 2.5px solid var(--gold-mid);
+  box-shadow: 0 8px 24px rgba(122, 12, 30, 0.1);
+}
+
+.notched-gold-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold-light);
+  pointer-events: none;
+}
+
+.honoree-name {
+  font-size: 2.65rem;
+  line-height: 1.15;
+  display: block;
+}
+
+.quinceanera-footer-slot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   5. FECHA EN ARCO Y CUENTA REGRESIVA
+========================================= */
+.script-burgundy-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.9rem;
+  color: var(--burgundy);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.script-burgundy-sub {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.35rem;
+  color: var(--burgundy);
+  margin: 8px 0 14px;
+}
+
+.month-arch {
+  width: 260px;
+  height: 68px;
+  margin: 8px auto -12px;
+  display: block;
+}
+
+.month-arch-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 4px;
+  fill: var(--burgundy);
+}
+
+.date-columns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.date-wing {
+  width: 105px;
+  padding: 7px 0;
+  border-top: 1.5px solid var(--gold-mid);
+  border-bottom: 1.5px solid var(--gold-mid);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 1.8px;
+  color: var(--ink);
+}
+
+.gold-day-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 3.2rem;
+  color: #FFFDF8;
+  text-shadow: 0 2px 6px rgba(122, 12, 30, 0.35);
+  box-shadow: 0 10px 22px rgba(140, 98, 20, 0.28);
+}
+
+.time-text {
+  font-size: 1.32rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--burgundy);
+  margin-bottom: 20px;
+}
+
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.cd-item {
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid var(--gold-mid);
+  border-radius: 8px;
+  padding: 9px 4px;
+}
+
+.cd-item strong {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--burgundy);
+  line-height: 1;
+}
+
+.cd-item span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold-dark);
+}
+
+/* =========================================
+   6. RECEPCIÓN Y REGALOS
+========================================= */
+.info-block {
+  padding: 20px 12px 28px;
+}
+
+.burgundy-ornament-line {
+  width: 210px;
+  height: 2px;
+  margin: 6px auto 20px;
+  background: linear-gradient(90deg, transparent, var(--burgundy), transparent);
+  position: relative;
+}
+
+.burgundy-ornament-line::after {
+  content: "❖";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-paper);
+  padding: 0 8px;
+  color: var(--burgundy);
+  font-size: 0.9rem;
+}
+
+.address-sub {
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin: 4px 0 16px;
+}
+
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--burgundy-bright), var(--burgundy-deep));
+  color: #FFF9EB;
+  border: 1.5px solid var(--gold-mid);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(122, 12, 30, 0.25);
+}
+
+.btn-burgundy.outline {
+  background: transparent;
+  color: var(--burgundy);
+}
+
+.btn-burgundy.full {
+  width: 100%;
+}
+
+.alias-drawer {
+  display: none;
+  max-width: 310px;
+  margin: 14px auto 0;
+  padding: 14px;
+  background: #F6EDE0;
+  border: 1px dashed var(--gold-dark);
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+}
+
+.alias-drawer.open { display: block; }
+
+.btn-copy {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--burgundy);
+  background: transparent;
+  color: var(--burgundy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================
+   7. MEDALLÓN CIRCULAR DOBLE + MARIPOSAS (01:07)
+========================================= */
+.medallion-stage {
+  position: relative;
+  width: min(335px, 88vw);
+  height: min(335px, 88vw);
+  margin: 0 auto 18px;
+}
+
+.double-gold-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold-mid);
+  background: radial-gradient(circle, #FFFDF9 58%, #F7EFE0 100%);
+  box-shadow: 0 12px 32px rgba(122, 12, 30, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.double-gold-circle::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  pointer-events: none;
+}
+
+.medallion-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: popIn 0.4s ease;
+}
+
+.medallion-slide.active { display: flex; }
+
+.gold-script-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.15rem;
+  color: var(--gold-mid);
+  text-shadow: 0 1px 1px rgba(74, 5, 16, 0.15);
+}
+
+.medallion-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--burgundy);
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--burgundy);
+  transform: scale(1.2);
+}
+
+/* =========================================
+   8. CIERRE DOBLE HEXÁGONO DORADO (01:30)
+========================================= */
+.closing-section {
+  padding: 28px 16px 70px;
+}
+
+.closing-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.mini-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem;
+  color: var(--burgundy);
+}
+
+.double-hexagon-box {
+  position: relative;
+  width: min(320px, 88vw);
+  height: 340px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hexagon-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hexagon-inner {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.closing-text {
+  font-size: 3rem;
+  margin-top: 8px;
+}
+
+/* =========================================
+   9. ADORNOS Y MODAL RSVP
+========================================= */
+.butterfly {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  z-index: 4;
+  animation: flapWing 0.45s ease-in-out infinite alternate;
+}
+
+.butterfly.left { top: 44%; left: 10px; }
+.butterfly.right { top: 46%; right: 10px; }
+.butterfly.medallion-left { top: 46%; left: -12px; }
+.butterfly.medallion-right { top: 46%; right: -12px; }
+
+.floral-corner {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 3;
+}
+.floral-corner.top-left { top: -14px; left: -14px; }
+.floral-corner.bottom-right { bottom: -14px; right: -14px; transform: rotate(180deg); }
+.floral-corner.bottom-left { bottom: -10px; left: -10px; transform: rotate(270deg); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(31, 3, 8, 0.8);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 390px;
+  background: var(--bg-paper);
+  border: 2px solid var(--gold-mid);
+  border-radius: 14px;
+  padding: 26px 20px;
+  position: relative;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.field-label {
+  display: block;
+  text-align: left;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--burgundy);
+  margin-bottom: 12px;
+}
+
+.field-label input, .field-label select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 8px;
+  background: #FFFDF9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+}
+
+.rsvp-feedback {
+  margin-top: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  color: var(--burgundy);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes flapWing {
+  0% { transform: scaleX(1) rotate(-6deg); }
+  100% { transform: scaleX(0.35) rotate(6deg); }
+}
+@keyframes spinSlow {
+  100% { transform: rotate(360deg); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mis 15 Años — Invitación Digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="locked">
+
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <button id="music-toggle" class="music-btn" aria-label="Controlar música">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- PANTALLA 1: SOBRE DE TERCIOPELO BORGOÑA Y SELLO CORONA/CORAZÓN -->
+  <div id="envelope-overlay">
+    <div class="envelope-backdrop" id="envelope-backdrop"></div>
+    <div class="envelope-wrapper" id="envelope-trigger">
+      <div class="envelope-flap"></div>
+      <div class="envelope-gold-burst" id="gold-burst"></div>
+
+      <div class="ribbon-seal">
+        <div class="ribbon-band"></div>
+        <div class="seal-brooch">
+          <!-- Corona + Corazón rubí -->
+          <svg width="46" height="46" viewBox="0 0 64 64">
+            <path d="M22 18 L26 10 L32 15 L38 10 L42 18 Z" fill="#F7E199" stroke="#8C6214" stroke-width="1.5"/>
+            <path d="M32 54 C18 43 12 34 12 26 A10 10 0 0 1 32 23 A10 10 0 0 1 52 26 C52 34 46 43 32 54 Z"
+                  fill="#7A0C1E" stroke="#F7E199" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="envelope-body">
+        <span class="envelope-title gold-foil-text" data-bind="tituloPrincipal">Mis 15 Años</span>
+      </div>
+    </div>
+    <p class="tap-hint">Tocá el sobre para abrir la invitación</p>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="invitation-shell">
+
+    <!-- Acuarela superior derecha + estrella dorada (persistente como en el video) -->
+    <div class="watercolor-top-right" aria-hidden="true"></div>
+
+    <!-- 1. PORTADA CON DOBLE MARCO RECTANGULAR DORADO -->
+    <section class="section hero-section">
+      <div class="double-rect-frame">
+        <div class="floral-corner top-left" aria-hidden="true"></div>
+        <div class="floral-corner bottom-right" aria-hidden="true"></div>
+
+        <!-- Máscara veneciana -->
+        <div class="mask-slot" data-media-slot="imgMascara"></div>
+
+        <div class="hero-title-lockup">
+          <span class="hero-mis" data-bind="tituloPrincipal">Mis</span>
+          <span class="hero-15 gold-foil-text" data-bind="numeroEdad">15</span>
+          <span class="hero-anos">Años</span>
+        </div>
+
+        <!-- Mariposas doradas -->
+        <div class="butterfly left" aria-hidden="true"></div>
+        <div class="butterfly right" aria-hidden="true"></div>
+
+        <!-- Quinceañera de espaldas + Zapatos dorados -->
+        <div class="hero-bottom-art">
+          <div class="quinceanera-slot" data-media-slot="imgQuinceanera"></div>
+          <div class="shoes-slot" data-media-slot="imgZapatos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FRASE INICIAL -->
+    <section class="section framed-story-section">
+      <div class="mask-slot small" data-media-slot="imgMascara"></div>
+      <div class="story-texts">
+        <p class="editorial-italic typewriter-target" data-bind="fraseIntro1"></p>
+        <p class="editorial-italic typewriter-target" data-bind="fraseIntro2"></p>
+        <p class="editorial-italic typewriter-target" data-bind="fraseIntro3"></p>
+      </div>
+      <div class="quinceanera-footer-slot" data-media-slot="imgQuinceanera"></div>
+    </section>
+
+    <!-- 3. PADRES Y PLACA DORADA CON EL NOMBRE -->
+    <section class="section framed-story-section">
+      <div class="mask-slot small" data-media-slot="imgMascara"></div>
+      <div class="parents-block">
+        <div class="parents-names gold-outline-script">
+          <div data-bind="nombrePadre"></div>
+          <div class="amp">y</div>
+          <div data-bind="nombreMadre"></div>
+        </div>
+        <p class="editorial-italic typewriter-target" data-bind="textoInvitacionPadres"></p>
+
+        <!-- Placa con esquinas caladas y doble borde dorado -->
+        <div class="notched-gold-plaque">
+          <span class="gold-outline-script honoree-name" data-bind="nombreQuinceanera"></span>
+        </div>
+      </div>
+      <div class="quinceanera-footer-slot" data-media-slot="imgQuinceanera"></div>
+    </section>
+
+    <!-- 4. MENSAJE PERSONAL -->
+    <section class="section framed-story-section">
+      <div class="mask-slot small" data-media-slot="imgMascara"></div>
+      <p class="editorial-italic typewriter-target" data-bind="mensajePersonal"></p>
+      <div class="quinceanera-footer-slot" data-media-slot="imgQuinceanera"></div>
+    </section>
+
+    <!-- VIDEO OPCIONAL DEL BOOK (Se muestra solo si cargás media.videoDestacado en config.js) -->
+    <section class="section video-section" id="optional-video-section" hidden>
+      <div class="double-rect-frame compact">
+        <video id="custom-event-video" controls playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <!-- 5. FECHA EN ARCO Y CUENTA REGRESIVA -->
+    <section class="section date-section">
+      <div class="mask-slot small" data-media-slot="imgMascara"></div>
+      <h2 class="script-burgundy-title" data-bind="tituloPrincipal">Mis 15 Años</h2>
+      <p class="editorial-italic" data-bind="subtituloFecha"></p>
+
+      <svg class="month-arch" viewBox="0 0 260 72">
+        <path id="monthCurve" d="M 24,66 A 115,65 0 0,1 236,66" fill="transparent"/>
+        <text class="month-arch-label">
+          <textPath href="#monthCurve" startOffset="50%" text-anchor="middle" data-bind="mesTexto">FEBRERO</textPath>
+        </text>
+      </svg>
+
+      <div class="date-columns">
+        <div class="date-wing" data-bind="diaSemana">SÁBADO</div>
+        <div class="gold-day-circle" data-bind="diaNumero">13</div>
+        <div class="date-wing" data-bind="anio">2027</div>
+      </div>
+
+      <p class="time-text" data-bind="horarioTexto"></p>
+
+      <div class="countdown-row">
+        <div class="cd-item"><strong id="cd-days">00</strong><span>Días</span></div>
+        <div class="cd-item"><strong id="cd-hours">00</strong><span>Horas</span></div>
+        <div class="cd-item"><strong id="cd-mins">00</strong><span>Min</span></div>
+        <div class="cd-item"><strong id="cd-secs">00</strong><span>Seg</span></div>
+      </div>
+    </section>
+
+    <!-- 6. RECEPCIÓN Y REGALO -->
+    <section class="section logistics-section">
+      <div class="info-block">
+        <h2 class="script-burgundy-title">Recepción:</h2>
+        <div class="burgundy-ornament-line"></div>
+        <div class="gold-pin-icon" aria-hidden="true"></div>
+        <p class="editorial-italic bold" data-bind="salonNombre"></p>
+        <p class="address-sub" data-bind="salonDireccion"></p>
+        <a id="maps-link" href="#" target="_blank" rel="noopener" class="btn-burgundy">Cómo llegar</a>
+      </div>
+
+      <div class="info-block">
+        <h2 class="script-burgundy-title">Regalo:</h2>
+        <div class="burgundy-ornament-line"></div>
+        <p class="editorial-italic" data-bind="fraseRegalo"></p>
+        <div class="gold-envelope-icon" aria-hidden="true"></div>
+        <h3 class="script-burgundy-sub" data-bind="tituloRegalo">¡Lluvia de sobres!</h3>
+
+        <button type="button" class="btn-burgundy outline" id="toggle-alias-btn">Ver Alias / CBU</button>
+        <div class="alias-drawer" id="alias-drawer">
+          <p><strong>Titular:</strong> <span data-bind="titularCuenta"></span></p>
+          <p><strong>Alias:</strong> <span data-bind="aliasBancario"></span></p>
+          <button type="button" class="btn-copy" id="copy-alias-btn">Copiar Alias</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MEDALLÓN CIRCULAR DOBLE DORADO CON MARIPOSAS A LOS LADOS -->
+    <section class="section medallion-section">
+      <div class="medallion-stage">
+        <div class="butterfly medallion-left" aria-hidden="true"></div>
+        <div class="butterfly medallion-right" aria-hidden="true"></div>
+
+        <div class="double-gold-circle">
+          <!-- Slide 1: Dress Code -->
+          <div class="medallion-slide active">
+            <div class="icon-dresscode" aria-hidden="true"></div>
+            <h3 class="gold-script-heading" data-bind="dressCodeTitulo"></h3>
+            <p class="editorial-italic" data-bind="dressCodeDetalle"></p>
+          </div>
+
+          <!-- Slide 2: Temática -->
+          <div class="medallion-slide">
+            <div class="mask-slot tiny" data-media-slot="imgMascara"></div>
+            <h3 class="gold-script-heading" data-bind="tematicaTitulo"></h3>
+            <p class="editorial-italic" data-bind="tematicaDetalle"></p>
+          </div>
+
+          <!-- Slide 3: Color Reservado -->
+          <div class="medallion-slide">
+            <div class="icon-burgundy-gown" aria-hidden="true"></div>
+            <h3 class="gold-script-heading" data-bind="datoExtraTitulo"></h3>
+            <p class="editorial-italic small-copy" data-bind="datoExtraDetalle"></p>
+          </div>
+
+          <!-- Slide 4: Confirmar Asistencia -->
+          <div class="medallion-slide">
+            <div class="mask-slot tiny" data-media-slot="imgMascara"></div>
+            <h3 class="gold-script-heading" data-bind="rsvpTitulo"></h3>
+            <p class="editorial-italic small-copy" data-bind="rsvpDetalle"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="medallion-controls" id="medallion-dots">
+        <button type="button" class="dot active" data-index="0" aria-label="Vestimenta"></button>
+        <button type="button" class="dot" data-index="1" aria-label="Temática"></button>
+        <button type="button" class="dot" data-index="2" aria-label="Dato extra"></button>
+        <button type="button" class="dot" data-index="3" aria-label="Asistencia"></button>
+      </div>
+
+      <button type="button" class="btn-burgundy" id="open-rsvp-btn">Confirmar Asistencia</button>
+    </section>
+
+    <!-- 8. CIERRE CON DOBLE HEXÁGONO DORADO ROTADO -->
+    <section class="section closing-section">
+      <div class="closing-top-left">
+        <div class="shoes-slot small" data-media-slot="imgZapatos"></div>
+        <span class="mini-title">Mis <strong>15</strong> Años</span>
+      </div>
+
+      <div class="double-hexagon-box">
+        <svg class="hexagon-lines" viewBox="0 0 320 340" aria-hidden="true">
+          <polygon points="160,12 296,90 296,250 160,328 24,250 24,90" fill="rgba(255,253,249,0.82)" stroke="#C69320" stroke-width="2"/>
+          <polygon points="160,18 292,102 280,256 146,322 28,238 40,84" fill="none" stroke="#E5C158" stroke-width="1.5"/>
+        </svg>
+
+        <div class="hexagon-inner">
+          <div class="mask-slot small" data-media-slot="imgMascara"></div>
+          <h2 class="gold-outline-script closing-text" data-bind="textoCierre">¡Te esperamos!</h2>
+        </div>
+      </div>
+
+      <div class="floral-corner bottom-left" aria-hidden="true"></div>
+      <div class="floral-corner bottom-right" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL RSVP (ENVÍA DIRECTO A TU FIREBASE FIRESTORE + OPCIÓN WHATSAPP) -->
+  <div class="modal-backdrop" id="rsvp-modal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="close-rsvp-btn">&times;</button>
+      <h2 class="script-burgundy-title" style="font-size: 2.3rem;">Confirmar Asistencia</h2>
+      <p class="address-sub" style="margin-bottom: 14px;">Tus datos se registran en la lista de invitados</p>
+
+      <form id="rsvp-form">
+        <label class="field-label">Nombre y Apellido
+          <input type="text" id="rsvp-name" required placeholder="Ej: Juan Pérez" />
+        </label>
+        <label class="field-label">¿Asistís al evento?
+          <select id="rsvp-status">
+            <option value="confirmado">Sí, confirmo asistencia</option>
+            <option value="no_asiste">No podré asistir</option>
+          </select>
+        </label>
+        <label class="field-label">Cantidad de lugares
+          <input type="number" id="rsvp-guests" min="1" max="10" value="1" required />
+        </label>
+        <label class="field-label">Restricción alimentaria (opcional)
+          <input type="text" id="rsvp-diet" placeholder="Ej: Sin TACC, Vegetariano, Ninguna" />
+        </label>
+
+        <button type="submit" class="btn-burgundy full" id="rsvp-submit-btn">Guardar Confirmación</button>
+        <p id="rsvp-feedback" class="rsvp-feedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
